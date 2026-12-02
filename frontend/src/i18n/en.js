@@ -97,6 +97,7 @@ const en = {
     typing: 'The robot is typing',
   },
   footer: {
+    backToTop: 'Back to top',
     privacy: 'Privacy',
     terms: 'Terms',
     team: 'Team access',

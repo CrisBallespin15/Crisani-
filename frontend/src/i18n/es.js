@@ -99,6 +99,7 @@ const es = {
     typing: 'El robot está escribiendo',
   },
   footer: {
+    backToTop: 'Volver arriba',
     privacy: 'Privacidad',
     terms: 'Términos',
     team: 'Acceso equipo',

@@ -10,6 +10,12 @@ export default function Footer() {
   const { t } = useLanguage();
   const year = new Date().getFullYear();
 
+  // Vuelve al principio de la página (sin animación si el usuario pidió menos movimiento)
+  const backToTop = () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  };
+
   return (
     <footer className="footer">
       <div className="container">
@@ -73,6 +79,10 @@ export default function Footer() {
               {t('footer.team')}
             </Link>
           </span>
+          <button type="button" className="footer__top" onClick={backToTop}>
+            {t('footer.backToTop')}
+            <Icon name="arrowUp" size={16} />
+          </button>
         </div>
       </div>
     </footer>
