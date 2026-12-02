@@ -77,17 +77,15 @@ Se crean **dos proyectos** en Vercel desde este mismo repo:
 
 ### 1. Backend
 1. En [vercel.com](https://vercel.com) entrá con GitHub, hacé clic en **Add New → Project** e importá `Crisani-`.
-2. En **Root Directory** elegí `backend`. En **Framework Preset**, **Other**.
-3. En **Environment Variables** cargá `MONGODB_URI`, `JWT_SECRET` y `CLIENT_URL` (esta última con la URL del frontend, que vas a tener en el paso 2).
+2. En **Root Directory** elegí `backend`. En **Framework Preset**, **Other** (aunque Vercel sugiera Express).
+3. En **Environment Variables** cargá `MONGODB_URI`, `JWT_SECRET` y `ADMIN_PASSWORD_CRISTIAN`, `ADMIN_PASSWORD_SAID`, `ADMIN_PASSWORD_NICO`. La primera vez que arranca crea los 3 admins y carga los servicios y proyectos.
 4. **Deploy**. Te da una URL, por ejemplo `https://crisani-api.vercel.app`.
 5. En MongoDB Atlas → **Network Access**, permití `0.0.0.0/0`, porque Vercel no tiene una IP fija.
 
 ### 2. Frontend
 1. **Add New → Project** de nuevo, con el mismo repo.
 2. En **Root Directory** elegí `frontend`. El Framework Preset se detecta solo: **Vite**.
-3. Agregá la variable `VITE_API_URL`, con la URL del backend + `/api` (ej: `https://crisani-api.vercel.app/api`).
-4. **Deploy**.
-5. Volvé al proyecto del backend, actualizá `CLIENT_URL` con la URL del frontend y hacé **Redeploy**.
+3. **Deploy**. No hace falta ninguna variable: `frontend/vercel.json` redirige todo lo que empieza con `/api` al backend (`https://crisani-api.vercel.app`). Si el backend cambia de dirección, actualizala en ese archivo.
 
 Desde ahí, cada push a `main` publica la web automáticamente, y cada Pull Request tiene su propia URL de vista previa.
 
