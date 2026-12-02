@@ -89,6 +89,13 @@ Se crean **dos proyectos** en Vercel desde este mismo repo:
 
 Desde ahí, cada push a `main` publica la web automáticamente, y cada Pull Request tiene su propia URL de vista previa.
 
+## Me olvidé la contraseña del panel
+1. En Vercel → proyecto **crisani-api** → **Settings → Environment Variables**, cambiá `ADMIN_PASSWORD_<NOMBRE>` por una contraseña nueva.
+2. Agregá la variable `ADMIN_RESET_PASSWORDS` con el valor `true`.
+3. **Deployments** → los tres puntitos del último → **Redeploy**.
+4. Entrá al panel con la contraseña nueva.
+5. Borrá `ADMIN_RESET_PASSWORDS` (si no, cada vez que arranca vuelve a pisar las contraseñas).
+
 ## Chat del robot
 El robot responde con las preguntas de `frontend/src/data/faq.js` (en español y en inglés).
 No usa inteligencia artificial: busca palabras clave en lo que escribe la persona.
