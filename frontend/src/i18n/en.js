@@ -14,7 +14,7 @@ const en = {
       'Websites, online stores and systems so your business sells more and ditches the spreadsheets. You talk directly to the people who build it: Cristian, Said and Nico.',
     ctaPrimary: 'Send us a direct message',
     ctaSecondary: 'See projects',
-    robotHello: "Hi! I'm the Crisani robot 👋",
+    robotHello: 'Hi! Tap me if you have any questions 👋',
   },
   home: {
     workTitle: 'Recent projects',
@@ -77,6 +77,22 @@ const en = {
     read: 'Read',
     back: 'Back to blog',
     notFound: "We couldn't find this post.",
+  },
+  chat: {
+    launcher: 'Questions?',
+    open: 'Talk to the robot',
+    close: 'Close chat',
+    title: 'Crisani robot',
+    status: 'Replies instantly',
+    greeting: "Hi! I'm the Crisani robot 👋 Tap a question or type yours.",
+    hello: 'Hi! How can I help? You can tap one of the questions below.',
+    thanks: "You're welcome! If you have another question, just ask.",
+    fallback:
+      "I don't know that one yet 😅 Message Cristian, Said and Nico directly and they'll answer you.",
+    fallbackAction: 'Send a direct message',
+    placeholder: 'Type your question…',
+    send: 'Send',
+    typing: 'The robot is typing',
   },
   footer: {
     pages: 'Pages',

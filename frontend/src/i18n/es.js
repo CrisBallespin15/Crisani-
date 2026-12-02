@@ -14,7 +14,7 @@ const es = {
       'Páginas web, tiendas online y sistemas para que tu negocio venda más y deje las planillas. Hablás directo con quienes lo programan: Cristian, Said y Nico.',
     ctaPrimary: 'Escribinos por mensaje directo',
     ctaSecondary: 'Ver proyectos',
-    robotHello: '¡Hola! Soy el robot de Crisani 👋',
+    robotHello: '¡Hola! Tocame si tenés alguna duda 👋',
   },
   home: {
     workTitle: 'Proyectos recientes',
@@ -79,6 +79,22 @@ const es = {
     read: 'Leer',
     back: 'Volver al blog',
     notFound: 'No encontramos esta publicación.',
+  },
+  chat: {
+    launcher: '¿Dudas?',
+    open: 'Hablar con el robot',
+    close: 'Cerrar chat',
+    title: 'Robot de Crisani',
+    status: 'Responde al instante',
+    greeting: '¡Hola! Soy el robot de Crisani 👋 Tocá una pregunta o escribime tu duda.',
+    hello: '¡Hola! ¿En qué te puedo ayudar? Podés tocar una de las preguntas de abajo.',
+    thanks: '¡De nada! Si te queda otra duda, preguntame.',
+    fallback:
+      'Esa no la sé todavía 😅 Escribile directo a Cristian, Said y Nico por mensaje y te responden ellos.',
+    fallbackAction: 'Escribir por mensaje directo',
+    placeholder: 'Escribí tu pregunta…',
+    send: 'Enviar',
+    typing: 'El robot está escribiendo',
   },
   footer: {
     pages: 'Páginas',

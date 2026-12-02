@@ -4,6 +4,7 @@ import { AnimatePresence } from 'framer-motion';
 import Navbar from './components/layout/Navbar.jsx';
 import Footer from './components/layout/Footer.jsx';
 import ProtectedRoute from './components/layout/ProtectedRoute.jsx';
+import RobotChat from './components/chat/RobotChat.jsx';
 
 import Home from './pages/Home.jsx';
 import ServicesPage from './pages/ServicesPage.jsx';
@@ -49,6 +50,7 @@ export default function App() {
         </AnimatePresence>
       </main>
       {!isAdmin && <Footer />}
+      {!isAdmin && <RobotChat />}
     </>
   );
 }

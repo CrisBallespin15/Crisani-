@@ -7,6 +7,7 @@ import Icon from '../components/ui/Icon.jsx';
 import Tricolor from '../components/ui/Tricolor.jsx';
 import Magnetic from '../components/fx/Magnetic.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { useChat } from '../context/ChatContext.jsx';
 import { SITE } from '../data/site.js';
 import { useMediaQuery } from '../hooks/useMediaQuery.js';
 
@@ -16,6 +17,7 @@ const EASE = [0.22, 1, 0.36, 1];
 // hasta quedar como una tarjeta redondeada, y el robot sube más rápido que el texto.
 export default function Hero() {
   const { t } = useLanguage();
+  const { openChat } = useChat();
   const reduce = useReducedMotion();
   const mobile = useMediaQuery('(max-width: 1020px)');
   const ref = useRef(null);
@@ -86,7 +88,17 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 1.1, delay: 0.35, ease: EASE }}
             >
-              <Robot size={mobile ? 170 : 340} message={t('hero.robotHello')} />
+              {/* Tocar el robot abre el chat */}
+              <div
+                className="hero__robot-btn"
+                role="button"
+                tabIndex={0}
+                aria-label={t('chat.open')}
+                onClick={openChat}
+                onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), openChat())}
+              >
+                <Robot size={mobile ? 170 : 340} message={t('hero.robotHello')} />
+              </div>
             </motion.div>
           </motion.div>
         </div>

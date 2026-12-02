@@ -23,8 +23,9 @@ Crisani-/
 │   │   │   ├── layout/       ← Navbar, Footer, ProtectedRoute
 │   │   │   └── ui/           ← Logo, Robot, íconos, PageIntro, Tricolor
 │   │   │   └── fx/           ← efectos: Magnetic, SplitHeading, ScrollText
-│   │   ├── context/          ← tema claro/oscuro, idioma ES/EN, sesión admin
-│   │   ├── data/             ← datos de la empresa y contenido por defecto
+│   │   │   └── chat/         ← chat con el robot (RobotChat, RobotHead)
+│   │   ├── context/          ← tema claro/oscuro, idioma ES/EN, sesión admin, chat
+│   │   ├── data/             ← datos de la empresa, contenido por defecto y faq.js (respuestas del robot)
 │   │   ├── hooks/            ← useContent (trae datos de la API)
 │   │   ├── i18n/             ← textos en español (es.js) e inglés (en.js)
 │   │   ├── pages/            ← una página por ruta (Inicio, Servicios, Proyectos…)
@@ -89,6 +90,12 @@ Se crean **dos proyectos** en Vercel desde este mismo repo:
 5. Volvé al proyecto del backend, actualizá `CLIENT_URL` con la URL del frontend y hacé **Redeploy**.
 
 Desde ahí, cada push a `main` publica la web automáticamente, y cada Pull Request tiene su propia URL de vista previa.
+
+## Chat del robot
+El robot responde con las preguntas de `frontend/src/data/faq.js` (en español y en inglés).
+No usa inteligencia artificial: busca palabras clave en lo que escribe la persona.
+Para que sepa responder algo nuevo, agregá una pregunta en ese archivo; las instrucciones están arriba de todo.
+Regla: no inventar precios, plazos ni datos que no sean ciertos.
 
 ## Cómo colaborar
 Leé [`CONTRIBUTING.md`](CONTRIBUTING.md). Resumen: ramas → Pull Request → revisión de otro socio → `main`.
