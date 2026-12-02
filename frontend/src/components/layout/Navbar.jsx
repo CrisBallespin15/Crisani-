@@ -74,7 +74,9 @@ export default function Navbar() {
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? t('theme.toLight') : t('theme.toDark')}
           >
-            <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={20} />
+            <span key={theme} className="theme-icon">
+              <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={20} />
+            </span>
           </button>
           <Magnetic className="navbar__cta">
             <a className="btn btn--primary btn--sm btn--fill" href={SITE.dmUrl} target="_blank" rel="noreferrer">
