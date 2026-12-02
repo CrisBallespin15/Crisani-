@@ -6,8 +6,8 @@ export const SITE = {
   // Abre el chat directo en Instagram
   dmUrl: 'https://ig.me/m/crisani.software',
   team: [
-    { name: 'Cristian', github: 'CrisBallespin15', color: '#13B7D4', letters: 'CRI' },
-    { name: 'Said', github: 'SaidJG22', color: '#2D67E6', letters: 'SA' },
-    { name: 'Nico', github: 'nico-git7', color: '#5248E0', letters: 'NI' },
+    { name: 'Cristian', github: 'CrisBallespin15', color: '#52B2D1', letters: 'CRI' },
+    { name: 'Said', github: 'SaidJG22', color: '#3661E0', letters: 'SA' },
+    { name: 'Nico', github: 'nico-git7', color: '#5741D7', letters: 'NI' },
   ],
 };

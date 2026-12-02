@@ -9,10 +9,10 @@ const en = {
     cta: 'Message us',
   },
   hero: {
-    lines: ['We build the website', 'and the system', 'your business needs.'],
+    lines: ['Software made', 'in Tucumán.'],
     subtitle:
-      "We're Cristian, Said and Nico, three developers from Tucumán, Argentina. We work with businesses all over the country and you talk directly to the people writing the code.",
-    ctaPrimary: 'Message us on Instagram',
+      'Websites, online stores and systems so your business sells more and ditches the spreadsheets. You talk directly to the people who build it: Cristian, Said and Nico.',
+    ctaPrimary: 'Send us a direct message',
     ctaSecondary: 'See projects',
     robotHello: "Hi! I'm the Crisani robot 👋",
   },
@@ -20,7 +20,7 @@ const en = {
     workTitle: 'Recent projects',
     workMore: 'See all projects',
     servicesTitle: 'What we do',
-    servicesText: 'From the page that gets you found on Google to the system you use to manage stock or bookings.',
+    servicesText: 'Getting found on Google, selling online or knowing what you are short of without counting by hand: we solve it with custom software.',
     servicesMore: 'See services',
   },
   services: {
@@ -53,7 +53,7 @@ const en = {
   contact: {
     title: 'Tell us what you need',
     intro: 'The quickest way is a direct message on Instagram. If you prefer, leave your inquiry below.',
-    dm: 'Message us on Instagram',
+    dm: 'Send us a direct message',
     formTitle: 'Or leave us your inquiry',
     name: 'Your name',
     contact: 'Email or Instagram username',
@@ -81,7 +81,7 @@ const en = {
     pages: 'Pages',
     follow: 'Follow us',
     bigCta: "Shall we start?",
-    bigCtaSub: "Message us on Instagram and let us talk.",
+    bigCtaSub: "Tell us what your business needs and let us talk.",
     tagline: 'Software development from Tucumán for all of Argentina.',
     rights: 'All rights reserved.',
   },

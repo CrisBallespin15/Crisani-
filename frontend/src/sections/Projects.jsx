@@ -9,7 +9,7 @@ import { useMediaQuery } from '../hooks/useMediaQuery.js';
 import { projects as defaultProjects } from '../data/defaultContent.js';
 
 // Colores de fondo de cada tarjeta (se repiten en ciclo)
-const THEMES = ['blue', 'ink', 'violet', 'turq'];
+const THEMES = ['lavanda', 'noche', 'amarillo', 'violeta'];
 
 function hostOf(url) {
   try {

@@ -59,7 +59,7 @@ export const projects = [
     },
     image: '/proyectos/infinit.jpg',
     url: 'https://infinit-indumentaria.netlify.app/',
-    tags: ['HTML', 'Tailwind', 'JavaScript'],
+    tags: ['Catálogo con filtros', 'Carrito', 'Pedidos por WhatsApp'],
   },
   {
     title: 'Control de stock',
@@ -71,7 +71,7 @@ export const projects = [
     },
     image: '/proyectos/control-stock.jpg',
     url: 'https://crisballespin15.github.io/control-stock/',
-    tags: ['JavaScript', 'localStorage'],
+    tags: ['Alertas de stock bajo', 'Entradas y salidas', 'Exporta a Excel'],
   },
   {
     title: 'Escape1',
@@ -83,7 +83,7 @@ export const projects = [
     },
     image: '',
     url: '',
-    tags: ['Web'],
+    tags: ['Página web'],
   },
   {
     title: 'TurnoTaller',

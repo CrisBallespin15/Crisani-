@@ -9,10 +9,10 @@ const es = {
     cta: 'Escribinos',
   },
   hero: {
-    lines: ['Programamos la web', 'y el sistema que', 'tu negocio necesita.'],
+    lines: ['Software hecho', 'en Tucumán.'],
     subtitle:
-      'Somos Cristian, Said y Nico, tres programadores de Tucumán. Trabajamos con negocios de todo el país y hablás directo con quienes escriben el código.',
-    ctaPrimary: 'Escribinos por Instagram',
+      'Páginas web, tiendas online y sistemas para que tu negocio venda más y deje las planillas. Hablás directo con quienes lo programan: Cristian, Said y Nico.',
+    ctaPrimary: 'Escribinos por mensaje directo',
     ctaSecondary: 'Ver proyectos',
     robotHello: '¡Hola! Soy el robot de Crisani 👋',
   },
@@ -21,7 +21,7 @@ const es = {
     workMore: 'Ver todos los proyectos',
     servicesTitle: 'Qué hacemos',
     servicesText:
-      'Desde la página para que te encuentren en Google hasta el sistema con el que manejás el stock o los turnos.',
+      'Que te encuentren en Google, vender por internet o saber qué te falta sin contar a mano: lo resolvemos con software a medida.',
     servicesMore: 'Ver servicios',
   },
   services: {
@@ -55,7 +55,7 @@ const es = {
   contact: {
     title: 'Contanos qué necesitás',
     intro: 'La forma más rápida es un mensaje directo en Instagram. Si preferís, dejanos la consulta acá abajo.',
-    dm: 'Escribinos por Instagram',
+    dm: 'Escribinos por mensaje directo',
     formTitle: 'O dejanos tu consulta',
     name: 'Tu nombre',
     contact: 'Email o usuario de Instagram',
@@ -83,7 +83,7 @@ const es = {
     pages: 'Páginas',
     follow: 'Seguinos',
     bigCta: "¿Arrancamos?",
-    bigCtaSub: "Escribinos por Instagram y lo charlamos.",
+    bigCtaSub: "Contanos qué necesita tu negocio y lo charlamos.",
     tagline: 'Desarrollo de software desde Tucumán para todo el país.',
     rights: 'Todos los derechos reservados.',
   },
