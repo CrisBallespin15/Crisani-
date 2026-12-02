@@ -95,6 +95,7 @@ const en = {
     typing: 'The robot is typing',
   },
   footer: {
+    team: 'Team access',
     pages: 'Pages',
     follow: 'Follow us',
     bigCta: "Shall we start?",

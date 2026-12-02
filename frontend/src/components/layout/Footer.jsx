@@ -61,7 +61,12 @@ export default function Footer() {
           <span>
             © {year} {SITE.name}. {t('footer.rights')}
           </span>
-          <span>Tucumán, Argentina</span>
+          <span className="footer__meta">
+            Tucumán, Argentina
+            <Link to="/admin" className="footer__team">
+              {t('footer.team')}
+            </Link>
+          </span>
         </div>
       </div>
     </footer>
