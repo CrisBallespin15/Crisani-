@@ -21,14 +21,14 @@ Crisani-/
 │   ├── src/
 │   │   ├── components/
 │   │   │   ├── layout/       ← Navbar, Footer, ProtectedRoute
-│   │   │   └── ui/           ← Logo, Robot, partículas, tarjetas 3D, íconos
+│   │   │   └── ui/           ← Logo, Robot, íconos, animación de aparición
 │   │   ├── context/          ← tema claro/oscuro, idioma ES/EN, sesión admin
 │   │   ├── data/             ← datos de la empresa y contenido por defecto
 │   │   ├── hooks/            ← useContent (trae datos de la API)
 │   │   ├── i18n/             ← textos en español (es.js) e inglés (en.js)
-│   │   ├── pages/            ← Home, Blog, BlogPost, 404
+│   │   ├── pages/            ← una página por ruta (Inicio, Servicios, Proyectos…)
 │   │   │   └── admin/        ← login y panel de administración
-│   │   ├── sections/         ← secciones del inicio (Hero, Servicios, Proyectos…)
+│   │   ├── sections/         ← bloques que usan las páginas (Hero, Servicios…)
 │   │   ├── services/         ← api.js (cliente para el backend)
 │   │   └── styles/           ← global.css (colores de la marca)
 │   └── vercel.json
