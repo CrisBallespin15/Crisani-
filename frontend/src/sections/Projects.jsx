@@ -20,9 +20,6 @@ function hostOf(url) {
   }
 }
 
-// Los proyectos publicados en dominios de prueba son demos; el resto son webs reales
-const isDemo = (url) => /github\.io|netlify\.app|vercel\.app/.test(url);
-
 function Shot({ project, soon }) {
   return (
     <div className="shot">
@@ -73,7 +70,7 @@ function StackCard({ project, index, total, progress, still }) {
           {project.url && (
             <Magnetic>
               <a className="btn btn--white btn--fill" href={project.url} target="_blank" rel="noreferrer">
-                <span>{isDemo(project.url) ? t('projects.visit') : t('projects.visitSite')}</span>
+                <span>{project.demo ? t('projects.visit') : t('projects.visitSite')}</span>
                 <Icon name="external" size={16} />
               </a>
             </Magnetic>
