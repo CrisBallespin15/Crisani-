@@ -22,7 +22,7 @@ Crisani-/
 │   │   ├── components/
 │   │   │   ├── layout/       ← Navbar, Footer, ProtectedRoute
 │   │   │   └── ui/           ← Logo, Robot, íconos, PageIntro, Tricolor
-│   │   │   └── fx/           ← efectos: Magnetic, SplitHeading, ScrollText, VelocityMarquee
+│   │   │   └── fx/           ← efectos: Magnetic, SplitHeading, ScrollText
 │   │   ├── context/          ← tema claro/oscuro, idioma ES/EN, sesión admin
 │   │   ├── data/             ← datos de la empresa y contenido por defecto
 │   │   ├── hooks/            ← useContent (trae datos de la API)

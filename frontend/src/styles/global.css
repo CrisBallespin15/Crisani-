@@ -465,7 +465,7 @@ p {
 }
 
 .hero .robot__bubble {
-  color: var(--ink);
+  color: #0f1b2d;
   background: #fff;
   border-color: transparent;
 }
@@ -1160,81 +1160,79 @@ textarea {
 
 /* ---------- Footer ---------- */
 .footer {
-  padding: 4rem 0 2rem;
-  border-top: 1px solid var(--line);
-  overflow: hidden;
+  margin-top: 2rem;
+  padding: 0 0 2rem;
 }
 
-.footer__big {
-  display: block;
-  padding: 2rem 0 4rem;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 3rem;
-}
-
-.footer__big-text {
-  display: block;
-  font-size: clamp(2.8rem, 10vw, 8.6rem);
-  font-stretch: 125%;
-  font-weight: 900;
-  line-height: 0.95;
-  color: var(--ink);
-  background: linear-gradient(90deg, var(--turq), var(--blue) 50%, var(--violet)) no-repeat 0 0 / 0% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  transition: background-size 0.8s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s;
-}
-
-.footer__big:hover .footer__big-text {
-  background-size: 100% 100%;
-  color: transparent;
-}
-
-.footer__big-sub {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-top: 1.4rem;
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--ink-2);
-}
-
-.footer__inner {
+.footer__cta {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: 1.5rem 2rem;
+  padding: 3rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.footer__cta-title {
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.footer__cta-text {
+  margin-top: 0.6rem;
+  color: var(--ink-2);
+  font-size: 1.05rem;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  padding: 3rem 0 2.5rem;
 }
 
 .footer__tagline {
-  max-width: 300px;
-  margin-top: 0.8rem;
+  max-width: 280px;
+  margin-top: 0.9rem;
   color: var(--ink-2);
 }
 
-.footer__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.6rem;
+.footer__heading {
+  margin-bottom: 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.footer__list {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   color: var(--ink-2);
 }
 
-.footer__links a:hover,
-.footer__ig:hover {
-  color: var(--ink);
-}
-
-.footer__ig {
+.footer__list a {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-weight: 650;
-  color: var(--ink-2);
+  transition: color 0.2s;
+}
+
+.footer__list a:hover {
+  color: var(--ink);
 }
 
 .footer__bottom {
-  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--line);
   font-size: 0.88rem;
@@ -1292,54 +1290,13 @@ textarea {
   color: var(--blue-deep);
 }
 
-.marquee {
-  overflow: hidden;
-  padding: 1.6rem 0;
-  border-block: 1px solid var(--line);
-  background: var(--bg);
-}
 
-.marquee__track {
-  display: flex;
-  width: max-content;
-  white-space: nowrap;
-}
 
-.marquee__row {
-  display: flex;
-}
 
-.marquee__item {
-  display: inline-flex;
-  align-items: center;
-  font-size: clamp(2.4rem, 6vw, 5rem);
-  font-stretch: 125%;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-}
 
-.marquee__item:nth-child(3n + 2) {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--ink);
-}
 
-.marquee__dot {
-  display: inline-block;
-  width: 0.35em;
-  height: 0.35em;
-  margin: 0 0.6em;
-  border-radius: 50%;
-  background: var(--turq);
-}
 
-.marquee__item:nth-child(3n + 2) .marquee__dot {
-  background: var(--blue);
-}
 
-.marquee__item:nth-child(3n) .marquee__dot {
-  background: var(--violet);
-}
 
 .split-heading__mask {
   display: inline-block;
@@ -1352,21 +1309,8 @@ textarea {
   display: inline-block;
 }
 
-.curtain {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: var(--blue);
-  pointer-events: none;
-}
 
-.curtain--in {
-  transform-origin: 50% 0;
-}
 
-.curtain--out {
-  transform-origin: 50% 100%;
-}
 
 /* ---------- Robot ---------- */
 .robot {
@@ -1732,6 +1676,14 @@ textarea {
   .crew {
     grid-template-columns: 1fr;
     max-width: 480px;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer__grid > :first-child {
+    grid-column: 1 / -1;
   }
 
   .admin {

@@ -80,8 +80,10 @@ const es = {
     notFound: 'No encontramos esta publicación.',
   },
   footer: {
+    pages: 'Páginas',
+    follow: 'Seguinos',
     bigCta: "¿Arrancamos?",
-    bigCtaSub: "Escribinos por Instagram y lo charlamos",
+    bigCtaSub: "Escribinos por Instagram y lo charlamos.",
     tagline: 'Desarrollo de software desde Tucumán para todo el país.',
     rights: 'Todos los derechos reservados.',
   },

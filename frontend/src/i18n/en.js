@@ -78,8 +78,10 @@ const en = {
     notFound: "We couldn't find this post.",
   },
   footer: {
+    pages: 'Pages',
+    follow: 'Follow us',
     bigCta: "Shall we start?",
-    bigCtaSub: "Message us on Instagram and let us talk",
+    bigCtaSub: "Message us on Instagram and let us talk.",
     tagline: 'Software development from Tucumán for all of Argentina.',
     rights: 'All rights reserved.',
   },

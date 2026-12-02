@@ -3,21 +3,15 @@ import Page from '../components/layout/Page.jsx';
 import Hero from '../sections/Hero.jsx';
 import Projects, { ProjectsMoreLink } from '../sections/Projects.jsx';
 import Services from '../sections/Services.jsx';
-import VelocityMarquee from '../components/fx/VelocityMarquee.jsx';
 import SplitHeading from '../components/fx/SplitHeading.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
-import { useContent } from '../hooks/useContent.js';
-import { services as defaultServices } from '../data/defaultContent.js';
 
 export default function Home() {
-  const { t, l } = useLanguage();
-  const { data: services } = useContent('/services', defaultServices);
+  const { t } = useLanguage();
 
   return (
     <Page>
       <Hero />
-
-      <VelocityMarquee items={services.map((s) => l(s.title))} />
 
       <section className="block">
         <div className="container block__head">
