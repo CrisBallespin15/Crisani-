@@ -50,6 +50,18 @@ export const services = [
 
 export const projects = [
   {
+    title: 'Escape1',
+    order: 0,
+    category: { es: 'Página web', en: 'Website' },
+    description: {
+      es: 'Web para un taller de escapes de Tucumán: catálogo con fichas de producto, galería de trabajos y pedidos de presupuesto y turnos que llegan armados por WhatsApp. Preparada para aparecer en Google.',
+      en: 'Website for an exhaust shop in Tucumán: product catalog, gallery of past work, and quote and booking requests that arrive ready-made on WhatsApp. Built to show up on Google.',
+    },
+    image: '/img/proyectos/escape1.jpg',
+    url: 'https://tallerescape1.com/',
+    tags: ['Catálogo de productos', 'Turnos por WhatsApp', 'Aparece en Google'],
+  },
+  {
     title: 'Infinit Indumentaria',
     order: 1,
     category: { es: 'Tienda online', en: 'Online store' },
@@ -72,18 +84,6 @@ export const projects = [
     image: '/img/proyectos/control-stock.jpg',
     url: 'https://crisballespin15.github.io/control-stock/',
     tags: ['Alertas de stock bajo', 'Entradas y salidas', 'Exporta a Excel'],
-  },
-  {
-    title: 'Escape1',
-    order: 3,
-    category: { es: 'Página web', en: 'Website' },
-    description: {
-      es: 'Web para un taller de escapes, con sus servicios y forma de contacto.',
-      en: 'Website for an exhaust repair shop, with its services and contact info.',
-    },
-    image: '',
-    url: '',
-    tags: ['Página web'],
   },
   {
     title: 'TurnoTaller',
