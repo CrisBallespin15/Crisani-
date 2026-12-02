@@ -13,6 +13,7 @@ const paths = {
   close: 'M6 6l12 12 M18 6L6 18',
   external: 'M14 4h6v6 M20 4l-9 9 M18 14v6H4V6h6',
   send: 'M4 12l16-8-6 16-3-7z M11 13l9-9',
+  arrowUp: 'M12 19V5 M6 11l6-6l6 6',
   lock: 'M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3',
   school: 'M2 9l10-5l10 5l-10 5z M6 11v5c3 2 9 2 12 0v-5',
 };

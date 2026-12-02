@@ -1271,6 +1271,7 @@ textarea {
 .footer__bottom {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1rem;
   padding-top: 1.5rem;
@@ -1902,6 +1903,36 @@ textarea {
 }
 
 
+/* Botón "Volver arriba" del footer */
+.footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.footer__top:hover {
+  color: var(--ink);
+  border-color: var(--ink-2);
+}
+
+.footer__top svg {
+  transition: transform 0.25s ease;
+}
+
+.footer__top:hover svg {
+  transform: translateY(-2px);
+}
+
 /* ---------- Páginas legales ---------- */
 .legal {
   max-width: 46rem;
@@ -2514,6 +2545,14 @@ textarea {
 
   .footer__cta {
     padding: 2.2rem 0;
+  }
+
+  /* En celu el botón va arriba de todo en la última línea, a lo ancho */
+  .footer__top {
+    order: -1;
+    width: 100%;
+    justify-content: center;
+    padding: 0.7rem;
   }
 
   .scroll-text {
