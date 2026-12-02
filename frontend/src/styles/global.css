@@ -61,8 +61,8 @@
   --line: #2c3566;
   --link: #dcd7fa;
   --logo-c: #f7ce53;
-  /* Azul noche un poco más claro que el fondo, con un brillo violeta suave detrás del robot */
-  --hero-bg: radial-gradient(55% 75% at 80% 45%, rgba(87, 65, 215, 0.38), transparent 70%), #19214a;
+  /* Azul petróleo con un brillo celeste suave detrás del robot */
+  --hero-bg: radial-gradient(60% 80% at 80% 45%, rgba(82, 178, 209, 0.25), transparent 70%), #123a5c;
   --highlight: #f7ce53;
   --cta-bg: #1c2550;
   --shadow-shot: 0 40px 80px -40px rgba(0, 0, 0, 0.7);
