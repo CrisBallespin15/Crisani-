@@ -46,9 +46,10 @@ const es = {
     ],
   },
   about: {
-    title: 'CRI + SA + NI',
-    intro:
-      'Crisani sale de nuestros nombres: Cristian, Said y Nico. Somos amigos, estudiamos la Tecnicatura Universitaria en Programación en la UTN Facultad Regional Tucumán y hacemos todo juntos: diseñamos, programamos y te atendemos.',
+    title: 'Nosotros',
+    intro: '',
+    story:
+      "Crisani nace de tres nombres: Cristian, Said y Nico. Somos amigos, estudiamos programación en la UTN de Tucumán y decidimos armar nuestra propia empresa de software. Diseñamos, programamos y te atendemos nosotros mismos, sin intermediarios.",
     role: 'Co-fundador y desarrollador',
   },
   contact: {
@@ -79,6 +80,8 @@ const es = {
     notFound: 'No encontramos esta publicación.',
   },
   footer: {
+    bigCta: "¿Arrancamos?",
+    bigCtaSub: "Escribinos por Instagram y lo charlamos",
     tagline: 'Desarrollo de software desde Tucumán para todo el país.',
     rights: 'Todos los derechos reservados.',
   },
