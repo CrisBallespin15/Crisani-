@@ -24,7 +24,8 @@
   --line: #dcd8f2;
   --link: #5741d7;
   --logo-c: #5741d7;
-  --hero-bg: #131a39;
+  /* Azul petróleo con un brillo celeste suave detrás del robot */
+  --hero-bg: radial-gradient(60% 80% at 80% 45%, rgba(82, 178, 209, 0.25), transparent 70%), #123a5c;
   --highlight: #5741d7;
   --ok: #1d8a5f;
   --danger: #c93348;
@@ -61,8 +62,7 @@
   --line: #2c3566;
   --link: #dcd7fa;
   --logo-c: #f7ce53;
-  /* Azul petróleo con un brillo celeste suave detrás del robot */
-  --hero-bg: radial-gradient(60% 80% at 80% 45%, rgba(82, 178, 209, 0.25), transparent 70%), #123a5c;
+  --hero-bg: #131a39;
   --highlight: #f7ce53;
   --cta-bg: #1c2550;
   --shadow-shot: 0 40px 80px -40px rgba(0, 0, 0, 0.7);
