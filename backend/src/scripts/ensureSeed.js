@@ -5,12 +5,25 @@ import { admins, services, projects } from './seedData.js';
 
 // Carga los datos iniciales si faltan:
 //   - crea los admins que no existan (con las contraseñas de ADMIN_PASSWORD_*)
+//   - si ADMIN_RESET_PASSWORDS=true, les vuelve a poner esas contraseñas a los que ya existen
 //   - carga servicios y proyectos si las colecciones están vacías
 // Se llama sola al arrancar la API, así no hace falta correr nada a mano.
 export async function ensureSeed({ log = () => {} } = {}) {
+  // Con ADMIN_RESET_PASSWORDS=true, las contraseñas de los admins se pisan con las de ADMIN_PASSWORD_*.
+  // Sirve si alguien se olvidó la suya. Después hay que borrar esa variable.
+  const reset = process.env.ADMIN_RESET_PASSWORDS === 'true';
+
   for (const admin of admins) {
-    if (await User.exists({ username: admin.username })) continue;
     const password = process.env[admin.envKey];
+    const existing = await User.findOne({ username: admin.username }).select('+password');
+    if (existing) {
+      if (reset && password) {
+        existing.password = password;
+        await existing.save();
+        log(`🔑 Contraseña de "${admin.username}" reseteada`);
+      }
+      continue;
+    }
     if (!password) {
       log(`⚠️  Falta ${admin.envKey}: no se crea el admin "${admin.username}"`);
       continue;
