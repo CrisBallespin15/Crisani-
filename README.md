@@ -19,5 +19,5 @@ Leé [`CONTRIBUTING.md`](CONTRIBUTING.md) antes de tocar código. Resumen:
 | Socio | GitHub |
 |---|---|
 | Cristian | [@CrisBallespin15](https://github.com/CrisBallespin15) |
-| Said | _(completar)_ |
-| Nico | _(completar)_ |
+| Said | [@SaidJG22](https://github.com/SaidJG22) |
+| Nico | [@nico-git7](https://github.com/nico-git7) |
