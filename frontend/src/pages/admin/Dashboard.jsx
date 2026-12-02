@@ -23,8 +23,10 @@ export default function Dashboard() {
   return (
     <div className="admin">
       <aside className="admin__sidebar">
-        <Logo size={26} />
-        <nav>
+        <Link to="/" className="admin__brand" aria-label="Ver web">
+          <Logo size={26} />
+        </Link>
+        <nav className="admin__nav">
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -36,7 +38,7 @@ export default function Dashboard() {
           ))}
         </nav>
         <div className="admin__user">
-          <span>Hola, {user?.name} 👋</span>
+          <span className="admin__hello">Hola, {user?.name} 👋</span>
           <button className="icon-btn" onClick={toggleTheme} aria-label="Cambiar tema">
             <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={18} />
           </button>

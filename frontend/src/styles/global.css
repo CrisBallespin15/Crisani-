@@ -2261,18 +2261,79 @@ textarea {
     grid-column: 1 / -1;
   }
 
+  /* Panel en celu/tablet: barra arriba (logo + botones) y pestañas que se deslizan */
   .admin {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
   }
 
   .admin__sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'brand user'
+      'nav nav';
+    align-items: center;
+    gap: 0.8rem 1rem;
+    padding: 0.8rem 1rem 0;
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
 
-  .admin__sidebar nav {
-    grid-auto-flow: column;
+  .admin__brand {
+    grid-area: brand;
+  }
+
+  .admin__user {
+    grid-area: user;
+    justify-content: flex-end;
+    margin-top: 0;
+    gap: 0.4rem;
+  }
+
+  .admin__hello {
+    display: none;
+  }
+
+  .admin__nav {
+    grid-area: nav;
+    display: flex !important;
+    gap: 0.3rem;
+    margin: 0 -1rem;
+    padding: 0 1rem 0.8rem;
     overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .admin__nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .admin__tab {
+    flex-shrink: 0;
+    padding: 0.55rem 0.9rem;
+  }
+
+  .admin__content {
+    min-width: 0;
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .admin-toolbar {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .admin-form .btn,
+  .admin-form__actions {
+    width: 100%;
+  }
+
+  .admin-form__actions .btn {
+    flex: 1;
   }
 }
 
@@ -2391,6 +2452,20 @@ textarea {
   .admin-list__item {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .admin__brand .logo__soft {
+    display: none;
+  }
+
+  .admin-message__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+
+  .admin-message {
+    overflow-wrap: anywhere;
   }
 }
 
