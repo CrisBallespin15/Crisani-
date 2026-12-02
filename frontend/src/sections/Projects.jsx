@@ -1,72 +1,88 @@
 import { Link } from 'react-router-dom';
-import SectionHeader from '../components/ui/SectionHeader.jsx';
 import Reveal from '../components/ui/Reveal.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useContent } from '../hooks/useContent.js';
 import { projects as defaultProjects } from '../data/defaultContent.js';
 
-const GRADIENTS = [
-  'linear-gradient(135deg, #13B7D4, #2D67E6)',
-  'linear-gradient(135deg, #2D67E6, #5248E0)',
-  'linear-gradient(135deg, #5248E0, #2D67E6)',
-  'linear-gradient(135deg, #2D67E6, #13B7D4)',
-];
+// Muestra la URL limpia en la barra del "navegador"
+function hostOf(url) {
+  try {
+    const u = new URL(url);
+    return (u.host + u.pathname).replace(/\/$/, '');
+  } catch {
+    return '';
+  }
+}
 
-export default function Projects({ limit, showMore = false, alt = false }) {
+// Captura del proyecto dentro de una ventana de navegador
+function Shot({ project, soon }) {
+  return (
+    <div className="shot">
+      <div className="shot__bar">
+        <span className="shot__dots" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="shot__url">{hostOf(project.url) || project.title.toLowerCase()}</span>
+      </div>
+      {project.image ? (
+        <Reveal className="shot__img">
+          <img src={project.image} alt={project.title} loading="lazy" />
+        </Reveal>
+      ) : (
+        <div className="shot__empty">
+          <span>{project.title}</span>
+          <small>{soon}</small>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// onlyWithImage: en el inicio mostramos solo los que tienen captura
+export default function Projects({ limit, onlyWithImage = false }) {
   const { t, l } = useLanguage();
   const { data } = useContent('/projects', defaultProjects);
-  const projects = limit ? data.slice(0, limit) : data;
+
+  let projects = onlyWithImage ? data.filter((p) => p.image) : data;
+  if (limit) projects = projects.slice(0, limit);
 
   return (
-    <section className={`section ${alt ? 'section--alt' : ''}`}>
-      <div className="container">
-        <SectionHeader kicker={t('projects.kicker')} title={t('projects.title')} subtitle={t('projects.subtitle')} />
-
-        <div className="projects-grid">
-          {projects.map((project, i) => (
-            <Reveal key={project._id || i} delay={i * 0.05}>
-              <article className="card card--hover project-card">
-                <div className="project-card__media" style={{ background: GRADIENTS[i % GRADIENTS.length] }}>
-                  {project.image ? (
-                    <img src={project.image} alt={project.title} loading="lazy" />
-                  ) : (
-                    <div className="project-card__placeholder">
-                      <span className="project-card__initial">{project.title.charAt(0)}</span>
-                      <small>{t('projects.soon')}</small>
-                    </div>
-                  )}
-                </div>
-                <div className="project-card__body">
-                  <span className="project-card__cat">{l(project.category)}</span>
-                  <h3>{project.title}</h3>
-                  <p>{l(project.description)}</p>
-                  <div className="tags">
-                    {(project.tags || []).map((tag) => (
-                      <span key={tag} className="tag">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  {project.url && (
-                    <a className="link-arrow" href={project.url} target="_blank" rel="noreferrer">
-                      {t('projects.visit')} <Icon name="external" size={16} />
-                    </a>
-                  )}
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-
-        {showMore && (
-          <div className="section-more">
-            <Link to="/proyectos" className="btn btn--ghost">
-              {t('home.projectsMore')} <Icon name="arrow" size={18} />
-            </Link>
+    <div className="works container">
+      {projects.map((project, i) => (
+        <article key={project._id || i} className="work">
+          <Shot project={project} soon={t('projects.soon')} />
+          <div className="work__info">
+            <p className="work__type">{l(project.category)}</p>
+            <h3 className="work__name">{project.title}</h3>
+            <p className="work__desc">{l(project.description)}</p>
+            {project.tags?.length > 0 && (
+              <ul className="work__tags">
+                {project.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
+            )}
+            {project.url && (
+              <a className="text-link" href={project.url} target="_blank" rel="noreferrer">
+                {t('projects.visit')}
+                <Icon name="external" size={16} />
+              </a>
+            )}
           </div>
-        )}
-      </div>
-    </section>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+export function ProjectsMoreLink() {
+  const { t } = useLanguage();
+  return (
+    <Link to="/proyectos" className="text-link">
+      {t('home.workMore')}
+    </Link>
   );
 }

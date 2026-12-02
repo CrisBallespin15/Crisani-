@@ -1,9 +1,5 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import SectionHeader from '../components/ui/SectionHeader.jsx';
-import Reveal from '../components/ui/Reveal.jsx';
 import Icon from '../components/ui/Icon.jsx';
-import { LogoRing } from '../components/ui/Logo.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { api } from '../services/api.js';
 import { SITE } from '../data/site.js';
@@ -30,62 +26,41 @@ export default function Contact() {
   };
 
   return (
-    <section className="section contact">
-      <div className="container">
-        <SectionHeader kicker={t('contact.kicker')} title={t('contact.title')} subtitle={t('contact.subtitle')} />
-
-        <Reveal className="contact__dm">
-          <LogoRing size={72} className="contact__ring" />
-          <a className="btn btn--primary btn--xl" href={SITE.dmUrl} target="_blank" rel="noreferrer">
-            <Icon name="instagram" size={24} /> {t('contact.dm')}
-          </a>
-          <span className="contact__handle">@{SITE.instagram}</span>
-        </Reveal>
-
-        <p className="contact__or">{t('contact.or')}</p>
-
-        <Reveal>
-          <form className="card contact__form" onSubmit={onSubmit}>
-            <div className="form-row">
-              <input name="name" placeholder={t('contact.name')} value={form.name} onChange={onChange} required maxLength={100} />
-              <input
-                name="contact"
-                placeholder={t('contact.contact')}
-                value={form.contact}
-                onChange={onChange}
-                required
-                maxLength={150}
-              />
-            </div>
-            <input name="business" placeholder={t('contact.business')} value={form.business} onChange={onChange} maxLength={150} />
-            <textarea
-              name="message"
-              placeholder={t('contact.message')}
-              value={form.message}
-              onChange={onChange}
-              required
-              rows={5}
-              maxLength={2000}
-            />
-            <button className="btn btn--primary" type="submit" disabled={status === 'sending'}>
-              {status === 'sending' ? t('contact.sending') : t('contact.send')}
-            </button>
-
-            <AnimatePresence>
-              {(status === 'ok' || status === 'error') && (
-                <motion.p
-                  className={`form-status form-status--${status}`}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                >
-                  {status === 'ok' ? t('contact.ok') : t('contact.error')}
-                </motion.p>
-              )}
-            </AnimatePresence>
-          </form>
-        </Reveal>
+    <div className="contact container">
+      <div className="contact__dm">
+        <a className="btn btn--blue btn--big" href={SITE.dmUrl} target="_blank" rel="noreferrer">
+          <Icon name="instagram" size={22} />
+          {t('contact.dm')}
+        </a>
+        <a className="contact__handle" href={SITE.instagramUrl} target="_blank" rel="noreferrer">
+          @{SITE.instagram}
+        </a>
       </div>
-    </section>
+
+      <form className="contact__form" onSubmit={onSubmit}>
+        <h2 className="contact__form-title">{t('contact.formTitle')}</h2>
+        <label className="field">
+          <span>{t('contact.name')}</span>
+          <input name="name" value={form.name} onChange={onChange} required maxLength={100} autoComplete="name" />
+        </label>
+        <label className="field">
+          <span>{t('contact.contact')}</span>
+          <input name="contact" value={form.contact} onChange={onChange} required maxLength={150} />
+        </label>
+        <label className="field">
+          <span>{t('contact.business')}</span>
+          <input name="business" value={form.business} onChange={onChange} maxLength={150} />
+        </label>
+        <label className="field">
+          <span>{t('contact.message')}</span>
+          <textarea name="message" value={form.message} onChange={onChange} required rows={5} maxLength={2000} />
+        </label>
+        <button className="btn btn--ink" type="submit" disabled={status === 'sending'}>
+          {status === 'sending' ? t('contact.sending') : t('contact.send')}
+        </button>
+        {status === 'ok' && <p className="form-status form-status--ok">{t('contact.ok')}</p>}
+        {status === 'error' && <p className="form-status form-status--error">{t('contact.error')}</p>}
+      </form>
+    </div>
   );
 }

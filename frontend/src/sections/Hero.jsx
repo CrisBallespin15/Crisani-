@@ -1,83 +1,88 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 import Robot from '../components/ui/Robot.jsx';
 import Icon from '../components/ui/Icon.jsx';
+import Tricolor from '../components/ui/Tricolor.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { useContent } from '../hooks/useContent.js';
+import { services as defaultServices } from '../data/defaultContent.js';
 import { SITE } from '../data/site.js';
 
-const fadeUp = (delay) => ({
-  initial: { opacity: 0, y: 16 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.5, delay, ease: 'easeOut' },
-});
+const EASE = [0.22, 1, 0.36, 1];
 
+// La única animación "de entrada" de la web: el título aparece línea por línea
+// y después entran el texto, los botones y el robot.
 export default function Hero() {
-  const { t } = useLanguage();
-  const words = t('hero.words');
-  const [index, setIndex] = useState(0);
+  const { t, l } = useLanguage();
+  const reduce = useReducedMotion();
+  const { data: services } = useContent('/services', defaultServices);
+  const lines = t('hero.lines');
 
-  // Cambia la palabra destacada cada 3 segundos
-  useEffect(() => {
-    const id = setInterval(() => setIndex((i) => (i + 1) % words.length), 3000);
-    return () => clearInterval(id);
-  }, [words.length]);
+  const after = (delay) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 12 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.6, delay, ease: EASE },
+        };
 
   return (
     <section className="hero">
-      <div className="hero__glow" aria-hidden="true" />
-
-      <div className="container hero__inner">
+      <div className="container hero__grid">
         <div className="hero__text">
-          <motion.span className="badge" {...fadeUp(0)}>
-            <span className="badge__dot" /> {t('hero.badge')}
-          </motion.span>
+          <Tricolor className="hero__tricolor" />
 
-          <motion.h1 className="hero__title" {...fadeUp(0.1)}>
-            <span className="hero__line">{t('hero.title1')}</span>
-            <span className="hero__line gradient-text">{t('hero.title2')}</span>
-          </motion.h1>
+          <h1 className="hero__title">
+            {lines.map((line, i) => (
+              <span className="hero__mask" key={line}>
+                <motion.span
+                  className="hero__line"
+                  initial={reduce ? false : { y: '105%' }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.1 + i * 0.12, ease: EASE }}
+                >
+                  {line}
+                </motion.span>
+              </span>
+            ))}
+          </h1>
 
-          <motion.div className="hero__rotator" aria-live="polite" {...fadeUp(0.2)}>
-            <span className="hero__rotator-arrow">›</span>
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={words[index]}
-                className="hero__rotator-word"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.3 }}
-              >
-                {words[index]}
-              </motion.span>
-            </AnimatePresence>
-          </motion.div>
-
-          <motion.p className="hero__subtitle" {...fadeUp(0.3)}>
+          <motion.p className="hero__subtitle" {...after(0.55)}>
             {t('hero.subtitle')}
           </motion.p>
 
-          <motion.div className="hero__ctas" {...fadeUp(0.4)}>
-            <a className="btn btn--primary btn--lg" href={SITE.dmUrl} target="_blank" rel="noreferrer">
-              <Icon name="instagram" size={20} /> {t('hero.ctaPrimary')}
+          <motion.div className="hero__ctas" {...after(0.65)}>
+            <a className="btn btn--white" href={SITE.dmUrl} target="_blank" rel="noreferrer">
+              <Icon name="instagram" size={20} />
+              {t('hero.ctaPrimary')}
             </a>
-            <Link className="btn btn--ghost btn--lg" to="/proyectos">
-              {t('hero.ctaSecondary')} <Icon name="arrow" size={18} />
+            <Link className="btn btn--on-blue" to="/proyectos">
+              {t('hero.ctaSecondary')}
             </Link>
           </motion.div>
         </div>
 
         <motion.div
           className="hero__robot"
-          initial={{ opacity: 0, y: 24 }}
+          initial={reduce ? false : { opacity: 0, y: 60 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2, ease: 'easeOut' }}
+          transition={{ duration: 1, delay: 0.35, ease: EASE }}
         >
-          <Robot size={320} message={t('hero.robotHello')} />
+          <Robot size={330} message={t('hero.robotHello')} />
         </motion.div>
       </div>
+
+      <motion.nav className="hero__strip" aria-label={t('nav.services')} {...after(0.85)}>
+        <div className="container hero__strip-inner">
+          {services.map((service, i) => (
+            <Link key={service._id || i} to="/servicios" className="hero__strip-link">
+              {l(service.title)}
+            </Link>
+          ))}
+        </div>
+      </motion.nav>
     </section>
   );
 }
