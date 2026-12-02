@@ -11,10 +11,12 @@ import { admins, services, projects } from './seedData.js';
 export async function ensureSeed({ log = () => {} } = {}) {
   // Con ADMIN_RESET_PASSWORDS=true, las contraseñas de los admins se pisan con las de ADMIN_PASSWORD_*.
   // Sirve si alguien se olvidó la suya. Después hay que borrar esa variable.
-  const reset = process.env.ADMIN_RESET_PASSWORDS === 'true';
+  // Acepta "true", "True", " true " (desde el celu es fácil que se cuele una mayúscula o un espacio)
+  const reset = /^(true|1|si|sí|yes)$/i.test((process.env.ADMIN_RESET_PASSWORDS || '').trim());
+  log(`Admins: reseteo de contraseñas ${reset ? 'ACTIVADO' : 'desactivado'}`);
 
   for (const admin of admins) {
-    const password = process.env[admin.envKey];
+    const password = (process.env[admin.envKey] || '').trim();
     const existing = await User.findOne({ username: admin.username }).select('+password');
     if (existing) {
       if (reset && password) {

@@ -32,10 +32,22 @@ export default function Login() {
       <form className="card admin-login__card" onSubmit={onSubmit}>
         <LogoRing size={64} spin />
         <h1>Panel Crisani</h1>
-        <input placeholder="Usuario" value={username} onChange={(e) => setUsername(e.target.value)} required autoFocus />
+        <input
+          placeholder="Usuario"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          required
+          autoFocus
+          autoCapitalize="none"
+          autoCorrect="off"
+          autoComplete="username"
+        />
         <input
           type="password"
           placeholder="Contraseña"
+          autoCapitalize="none"
+          autoCorrect="off"
+          autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           required

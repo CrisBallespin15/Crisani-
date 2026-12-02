@@ -12,8 +12,10 @@ export async function login(req, res, next) {
     if (!username || !password) {
       return res.status(400).json({ error: 'Usuario y contraseña son obligatorios' });
     }
-    const user = await User.findOne({ username: username.toLowerCase() }).select('+password');
-    if (!user || !(await user.checkPassword(password))) {
+    const user = await User.findOne({ username: username.trim().toLowerCase() }).select('+password');
+    // Probamos también sin espacios al principio/final (el teclado del celu a veces agrega uno)
+    const ok = user && ((await user.checkPassword(password)) || (await user.checkPassword(password.trim())));
+    if (!ok) {
       return res.status(401).json({ error: 'Usuario o contraseña incorrectos' });
     }
     res.json({ token: signToken(user), user: { id: user._id, name: user.name, username: user.username } });
