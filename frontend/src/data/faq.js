@@ -20,7 +20,7 @@ export const faq = {
       question: '¿Qué hacen?',
       keywords: ['que hacen', 'a que se dedican', 'servicio', 'ofrecen', '~pagina', '~web', '~sitio'],
       answer:
-        'Hacemos páginas web, tiendas online, sistemas a medida (stock, turnos, gestión), control de socios y cuotas para gimnasios, y te damos soporte y mantenimiento.',
+        'Hacemos páginas web, tiendas online, sistemas a medida (stock, turnos, gestión), control de socios y cuotas, y te damos soporte y mantenimiento.',
       action: { label: 'Ver servicios', to: '/servicios' },
     },
     {
@@ -47,10 +47,10 @@ export const faq = {
     },
     {
       id: 'gym',
-      question: '¿Tienen algo para gimnasios?',
-      keywords: ['gym', 'gimnasio', 'gymcontrol', 'socios', 'cuotas', 'gimnasios'],
+      question: '¿Hacen sistemas de socios y cuotas?',
+      keywords: ['socio', 'cuota', 'gym', 'gimnasio', 'gymcontrol', 'club', 'academia', 'instituto', 'alumno', 'membresia', 'abono', 'mensualidad', 'escuela de', 'vencimiento'],
       answer:
-        'Sí. Tenemos un sistema de control de socios y cuotas para gimnasios: llevás los socios, las cuotas y el control de acceso en un solo lugar.',
+        'Sí. Sirve para cualquier negocio con socios o alumnos que pagan una cuota: clubes, gimnasios, academias, institutos. Sabés quién está al día, qué vence y quién entra, todo en un solo lugar.',
       action: { label: 'Consultar por el sistema', href: DM },
     },
     {
@@ -106,7 +106,7 @@ export const faq = {
       question: 'What do you do?',
       keywords: ['what do you do', 'service', 'offer', '~website', '~web'],
       answer:
-        'We build websites, online stores, custom systems (stock, bookings, management), members & fees management for gyms, and we provide support and maintenance.',
+        'We build websites, online stores, custom systems (stock, bookings, management), members & fees management, and we provide support and maintenance.',
       action: { label: 'See services', to: '/servicios' },
     },
     {
@@ -132,9 +132,9 @@ export const faq = {
     },
     {
       id: 'gym',
-      question: 'Do you have anything for gyms?',
-      keywords: ['gym', 'gymcontrol', 'members', 'fees'],
-      answer: 'Yes. We have a members & fees management system for gyms: members, fees and access control in one place.',
+      question: 'Do you build members & fees systems?',
+      keywords: ['member', 'fee', 'gym', 'gymcontrol', 'club', 'academy', 'students', 'membership', 'subscription'],
+      answer: 'Yes. It works for any business with members or students who pay a fee: clubs, gyms, academies, institutes. See who is up to date, what is due and who comes in, all in one place.',
       action: { label: 'Ask about the system', href: DM },
     },
     {
