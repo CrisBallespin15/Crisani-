@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Page from '../components/layout/Page.jsx';
 import Hero from '../sections/Hero.jsx';
@@ -8,6 +9,10 @@ import { useLanguage } from '../context/LanguageContext.jsx';
 
 export default function Home() {
   const { t } = useLanguage();
+
+  useEffect(() => {
+    document.title = 'Crisani Software · Software hecho en Tucumán';
+  }, []);
 
   return (
     <Page>
