@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Logo from '../../components/ui/Logo.jsx';
 import Icon from '../../components/ui/Icon.jsx';
@@ -19,6 +19,10 @@ export default function Dashboard() {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const [tab, setTab] = useState('messages');
+
+  useEffect(() => {
+    document.title = 'Panel · Crisani Software';
+  }, []);
 
   return (
     <div className="admin">
