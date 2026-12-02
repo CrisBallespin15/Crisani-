@@ -18,7 +18,7 @@ export default function Home() {
           <SplitHeading text={t('home.workTitle')} className="block__title" />
           <ProjectsMoreLink />
         </div>
-        <Projects limit={2} onlyWithImage />
+        <Projects limit={3} onlyWithImage />
       </section>
 
       <section className="block block--tint">

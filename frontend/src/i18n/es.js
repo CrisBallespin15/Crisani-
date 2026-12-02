@@ -32,6 +32,7 @@ const es = {
   projects: {
     title: 'Proyectos',
     intro: 'Algunas cosas que hicimos. Las que tienen demo las podés abrir y probar.',
+    visitSite: 'Ver la web',
     visit: 'Abrir la demo',
     soon: 'Capturas en camino',
   },

@@ -30,6 +30,7 @@ const en = {
   projects: {
     title: 'Projects',
     intro: 'Some things we built. The ones with a demo can be opened and tried.',
+    visitSite: 'Visit the website',
     visit: 'Open the demo',
     soon: 'Screenshots on the way',
   },
