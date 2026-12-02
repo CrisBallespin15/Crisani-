@@ -96,6 +96,13 @@ Desde ahí, cada push a `main` publica la web automáticamente, y cada Pull Requ
 4. Entrá al panel con la contraseña nueva.
 5. Borrá `ADMIN_RESET_PASSWORDS` (si no, cada vez que arranca vuelve a pisar las contraseñas).
 
+## Aviso por email cuando llega una consulta
+Usa Resend (gratis, 100 emails por día).
+1. Creá una cuenta en https://resend.com con el email donde querés recibir los avisos.
+2. **API Keys → Create API Key** (permiso "Sending access") y copiala.
+3. En Vercel → **crisani-api** → Environment Variables: `RESEND_API_KEY` = la key, `NOTIFY_EMAIL` = ese mismo email. **Redeploy**.
+Sin dominio propio, Resend solo manda al email de la cuenta. Con dominio verificado se pueden poner varios.
+
 ## Aviso por WhatsApp cuando llega una consulta
 Usa CallMeBot (gratis, uso personal). Cada uno activa su número:
 1. Agendá el número del bot que figura en https://www.callmebot.com/blog/free-api-whatsapp-messages/
