@@ -33,8 +33,8 @@ export const services = [
     order: 4,
     title: { es: 'Control de socios y cuotas', en: 'Members & fees management' },
     description: {
-      es: 'Para gimnasios: llevás los socios, las cuotas y el control de acceso en un solo lugar.',
-      en: 'For gyms: keep track of members, fees and access control in one place.',
+      es: 'Para clubes, gimnasios, academias o cualquier negocio con socios que pagan una cuota: sabés quién está al día, qué vence y quién entra, todo en un solo lugar.',
+      en: 'For clubs, gyms, academies or any business with members who pay a fee: see who is up to date, what is due and who comes in, all in one place.',
     },
   },
   {
