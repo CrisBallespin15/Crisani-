@@ -40,10 +40,10 @@ export const services = [
   {
     icon: 'gym',
     order: 4,
-    title: { es: 'GymControl', en: 'GymControl' },
+    title: { es: 'Control de socios y cuotas', en: 'Members & fees management' },
     description: {
-      es: 'Sistema para gimnasios: socios, cuotas y control de acceso en un solo lugar.',
-      en: 'Gym management system: members, fees and access control in one place.',
+      es: 'Para gimnasios: llevás los socios, las cuotas y el control de acceso en un solo lugar.',
+      en: 'For gyms: keep track of members, fees and access control in one place.',
     },
   },
   {

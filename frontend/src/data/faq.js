@@ -20,7 +20,7 @@ export const faq = {
       question: '¿Qué hacen?',
       keywords: ['que hacen', 'a que se dedican', 'servicio', 'ofrecen', '~pagina', '~web', '~sitio'],
       answer:
-        'Hacemos páginas web, tiendas online, sistemas a medida (stock, turnos, gestión), GymControl para gimnasios, y te damos soporte y mantenimiento.',
+        'Hacemos páginas web, tiendas online, sistemas a medida (stock, turnos, gestión), control de socios y cuotas para gimnasios, y te damos soporte y mantenimiento.',
       action: { label: 'Ver servicios', to: '/servicios' },
     },
     {
@@ -47,11 +47,11 @@ export const faq = {
     },
     {
       id: 'gym',
-      question: '¿Qué es GymControl?',
+      question: '¿Tienen algo para gimnasios?',
       keywords: ['gym', 'gimnasio', 'gymcontrol', 'socios', 'cuotas', 'gimnasios'],
       answer:
-        'Es nuestro sistema para gimnasios: llevás los socios, las cuotas y el control de acceso en un solo lugar.',
-      action: { label: 'Consultar por GymControl', href: DM },
+        'Sí. Tenemos un sistema de control de socios y cuotas para gimnasios: llevás los socios, las cuotas y el control de acceso en un solo lugar.',
+      action: { label: 'Consultar por el sistema', href: DM },
     },
     {
       id: 'contacto',
@@ -106,7 +106,7 @@ export const faq = {
       question: 'What do you do?',
       keywords: ['what do you do', 'service', 'offer', '~website', '~web'],
       answer:
-        'We build websites, online stores, custom systems (stock, bookings, management), GymControl for gyms, and we provide support and maintenance.',
+        'We build websites, online stores, custom systems (stock, bookings, management), members & fees management for gyms, and we provide support and maintenance.',
       action: { label: 'See services', to: '/servicios' },
     },
     {
@@ -132,10 +132,10 @@ export const faq = {
     },
     {
       id: 'gym',
-      question: 'What is GymControl?',
+      question: 'Do you have anything for gyms?',
       keywords: ['gym', 'gymcontrol', 'members', 'fees'],
-      answer: "It's our system for gyms: members, fees and access control in one place.",
-      action: { label: 'Ask about GymControl', href: DM },
+      answer: 'Yes. We have a members & fees management system for gyms: members, fees and access control in one place.',
+      action: { label: 'Ask about the system', href: DM },
     },
     {
       id: 'contacto',
