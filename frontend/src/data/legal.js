@@ -39,6 +39,7 @@ export const privacy = {
         p: [
           'Las consultas del formulario se guardan en una base de datos de MongoDB Atlas, y la web funciona en servidores de Vercel. Estos servicios pueden tener servidores fuera de Argentina, así que tus datos pueden quedar almacenados en otro país.',
           'Solo los tres integrantes de Crisani pueden ver las consultas, con usuario y contraseña.',
+          'Cuando llega una consulta, nos avisamos por WhatsApp a nuestros propios números usando un servicio de notificaciones (CallMeBot). El aviso incluye lo que escribiste en el formulario.',
         ],
       },
       {
@@ -94,6 +95,7 @@ export const privacy = {
         p: [
           'Contact form inquiries are stored in a MongoDB Atlas database, and the website runs on Vercel servers. These services may have servers outside Argentina, so your data may be stored in another country.',
           'Only the three members of Crisani can see inquiries, with a username and password.',
+          'When an inquiry arrives, we notify ourselves on our own WhatsApp numbers through a notification service (CallMeBot). The notice includes what you wrote in the form.',
         ],
       },
       {

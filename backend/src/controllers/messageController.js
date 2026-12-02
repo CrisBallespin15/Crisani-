@@ -1,10 +1,13 @@
 import Message from '../models/Message.js';
+import { notifyNewMessage } from '../services/notify.js';
 
 // POST /api/messages (público, desde el formulario de contacto)
 export async function createMessage(req, res, next) {
   try {
     const { name, contact, business, message } = req.body;
     const created = await Message.create({ name, contact, business, message });
+    // Avisamos por WhatsApp antes de responder (en Vercel, lo que queda después de responder se corta)
+    await notifyNewMessage(created);
     res.status(201).json({ ok: true, id: created._id });
   } catch (err) {
     next(err);

@@ -96,6 +96,13 @@ Desde ahí, cada push a `main` publica la web automáticamente, y cada Pull Requ
 4. Entrá al panel con la contraseña nueva.
 5. Borrá `ADMIN_RESET_PASSWORDS` (si no, cada vez que arranca vuelve a pisar las contraseñas).
 
+## Aviso por WhatsApp cuando llega una consulta
+Usa CallMeBot (gratis, uso personal). Cada uno activa su número:
+1. Agendá el número del bot que figura en https://www.callmebot.com/blog/free-api-whatsapp-messages/
+2. Mandale por WhatsApp: `I allow callmebot to send me messages`
+3. Te responde con tu **apikey**.
+4. En Vercel → **crisani-api** → Environment Variables, en `WHATSAPP_NOTIFY` poné `+549381XXXXXXX:APIKEY` (varios separados por coma) y hacé **Redeploy**.
+
 ## Chat del robot
 El robot responde con las preguntas de `frontend/src/data/faq.js` (en español y en inglés).
 No usa inteligencia artificial: busca palabras clave en lo que escribe la persona.
