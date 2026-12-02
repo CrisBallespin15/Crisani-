@@ -1,52 +1,67 @@
-import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform } from 'framer-motion';
 import Logo from '../ui/Logo.jsx';
 import Icon from '../ui/Icon.jsx';
+import Magnetic from '../fx/Magnetic.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { SITE } from '../../data/site.js';
 import { NAV_LINKS } from './Navbar.jsx';
 
-// Footer: una invitación gigante a escribir que sube con el scroll, y abajo los links
 export default function Footer() {
   const { t } = useLanguage();
   const year = new Date().getFullYear();
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });
-  const y = useTransform(scrollYProgress, [0, 1], [120, 0]);
-  const letterSpacing = useTransform(scrollYProgress, [0, 1], ['0.05em', '-0.02em']);
 
   return (
-    <footer className="footer" ref={ref}>
+    <footer className="footer">
       <div className="container">
-        <a className="footer__big" href={SITE.dmUrl} target="_blank" rel="noreferrer">
-          <motion.span className="footer__big-text" style={{ y, letterSpacing }}>
-            {t('footer.bigCta')}
-          </motion.span>
-          <span className="footer__big-sub">
-            <Icon name="instagram" size={22} />
-            {t('footer.bigCtaSub')}
-          </span>
-        </a>
+        {/* Invitación a escribir */}
+        <div className="footer__cta">
+          <div>
+            <p className="footer__cta-title">{t('footer.bigCta')}</p>
+            <p className="footer__cta-text">{t('footer.bigCtaSub')}</p>
+          </div>
+          <Magnetic>
+            <a className="btn btn--primary btn--fill" href={SITE.dmUrl} target="_blank" rel="noreferrer">
+              <Icon name="instagram" size={20} />
+              <span>{t('contact.dm')}</span>
+            </a>
+          </Magnetic>
+        </div>
 
-        <div className="footer__inner">
+        {/* Columnas */}
+        <div className="footer__grid">
           <div>
             <Logo size={28} />
             <p className="footer__tagline">{t('footer.tagline')}</p>
           </div>
-          <nav className="footer__links" aria-label="Footer">
-            {NAV_LINKS.map((link) => (
-              <Link key={link.id} to={link.to}>
-                {t(`nav.${link.id}`)}
-              </Link>
-            ))}
+
+          <nav aria-label={t('footer.pages')}>
+            <p className="footer__heading">{t('footer.pages')}</p>
+            <ul className="footer__list">
+              {NAV_LINKS.map((link) => (
+                <li key={link.id}>
+                  <Link to={link.to}>{t(`nav.${link.id}`)}</Link>
+                </li>
+              ))}
+            </ul>
           </nav>
-          <a className="footer__ig" href={SITE.instagramUrl} target="_blank" rel="noreferrer">
-            <Icon name="instagram" size={20} /> @{SITE.instagram}
-          </a>
+
+          <div>
+            <p className="footer__heading">{t('footer.follow')}</p>
+            <ul className="footer__list">
+              <li>
+                <a href={SITE.instagramUrl} target="_blank" rel="noreferrer">
+                  <Icon name="instagram" size={18} /> @{SITE.instagram}
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
+
         <div className="footer__bottom">
-          © {year} {SITE.name}. {t('footer.rights')}
+          <span>
+            © {year} {SITE.name}. {t('footer.rights')}
+          </span>
+          <span>Tucumán, Argentina</span>
         </div>
       </div>
     </footer>
