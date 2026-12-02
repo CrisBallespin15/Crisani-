@@ -36,7 +36,7 @@ export const faq = {
       question: '¿Cuánto tardan?',
       keywords: ['tarda', 'tardan', 'tiempo', 'demora', 'cuando esta', 'plazo', 'semanas', 'rapido', 'urgente'],
       answer:
-        'Depende del tamaño del proyecto. Cuando te pasamos la propuesta te decimos cuánto vamos a tardar, y durante el desarrollo te mostramos avances.',
+        'Depende del tamaño del proyecto. Cuando te pasamos el presupuesto te decimos cuánto vamos a tardar, y durante el desarrollo te mostramos avances.',
     },
     {
       id: 'zona',
@@ -122,7 +122,7 @@ export const faq = {
       question: 'How long does it take?',
       keywords: ['how long', 'deadline', 'weeks', 'urgent', 'how fast'],
       answer:
-        "It depends on the size of the project. Our proposal tells you how long it'll take, and we share progress along the way.",
+        "It depends on the size of the project. When we send you the quote we tell you how long it'll take, and we share progress along the way.",
     },
     {
       id: 'zona',
