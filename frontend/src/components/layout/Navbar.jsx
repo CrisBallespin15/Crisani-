@@ -7,6 +7,7 @@ import Logo from '../ui/Logo.jsx';
 import Icon from '../ui/Icon.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { useTheme } from '../../context/ThemeContext.jsx';
+import { useAuth } from '../../context/AuthContext.jsx';
 import { SITE } from '../../data/site.js';
 
 export const NAV_LINKS = [
@@ -22,6 +23,7 @@ const linkClass = ({ isActive }) => `navbar__link ${isActive ? 'navbar__link--ac
 export default function Navbar() {
   const { t, lang, toggleLang } = useLanguage();
   const { theme, toggleTheme } = useTheme();
+  const { token } = useAuth(); // si hay sesión iniciada, mostramos el acceso al panel
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
@@ -58,6 +60,12 @@ export default function Navbar() {
         </nav>
 
         <div className="navbar__actions">
+          {token && (
+            <Link to="/admin" className="panel-pill" aria-label="Ir al panel de administración">
+              <Icon name="lock" size={16} />
+              <span>Panel</span>
+            </Link>
+          )}
           <button className="icon-btn" onClick={toggleLang} aria-label="Cambiar idioma">
             <span className="lang-pill">{lang === 'es' ? 'EN' : 'ES'}</span>
           </button>
@@ -93,6 +101,11 @@ export default function Navbar() {
                 {t(`nav.${link.id}`)}
               </NavLink>
             ))}
+            {token && (
+              <Link to="/admin" className="navbar__link">
+                Panel de administración
+              </Link>
+            )}
             <a className="btn btn--primary" href={SITE.dmUrl} target="_blank" rel="noreferrer">
               {t('nav.cta')}
             </a>

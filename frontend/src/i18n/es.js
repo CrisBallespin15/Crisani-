@@ -97,6 +97,7 @@ const es = {
     typing: 'El robot está escribiendo',
   },
   footer: {
+    team: 'Acceso equipo',
     pages: 'Páginas',
     follow: 'Seguinos',
     bigCta: "¿Arrancamos?",
