@@ -63,6 +63,12 @@ export default function Footer() {
           </span>
           <span className="footer__meta">
             Tucumán, Argentina
+            <Link to="/privacidad" className="footer__team">
+              {t('footer.privacy')}
+            </Link>
+            <Link to="/terminos" className="footer__team">
+              {t('footer.terms')}
+            </Link>
             <Link to="/admin" className="footer__team">
               {t('footer.team')}
             </Link>

@@ -60,6 +60,8 @@ const en = {
     contact: 'Email or Instagram username',
     business: 'Your business (optional)',
     message: 'What do you need?',
+    privacyPre: 'By sending your inquiry you accept our',
+    privacyLink: 'privacy policy',
     send: 'Send inquiry',
     sending: 'Sending…',
     ok: "We got your inquiry. We'll reply soon.",
@@ -95,6 +97,8 @@ const en = {
     typing: 'The robot is typing',
   },
   footer: {
+    privacy: 'Privacy',
+    terms: 'Terms',
     team: 'Team access',
     pages: 'Pages',
     follow: 'Follow us',
