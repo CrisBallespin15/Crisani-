@@ -35,6 +35,16 @@ export async function ensureSeed({ log = () => {} } = {}) {
     log(`✅ Admin "${admin.username}" creado`);
   }
 
+  // Cambio de nombre: "GymControl" pasó a llamarse "Control de socios y cuotas"
+  const renamed = services.find((sv) => sv.icon === 'gym');
+  const oldGym = await Service.findOne({ 'title.es': 'GymControl' });
+  if (oldGym && renamed) {
+    oldGym.title = renamed.title;
+    oldGym.description = renamed.description;
+    await oldGym.save();
+    log('✏️  Servicio "GymControl" renombrado');
+  }
+
   if ((await Service.countDocuments()) === 0) {
     await Service.insertMany(services);
     log(`✅ ${services.length} servicios cargados`);
