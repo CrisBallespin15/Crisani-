@@ -109,6 +109,12 @@ export default function Robot({ size = 360, message }) {
             <path className="robot__mouth" d="M128 142 q5 -6 11 0 t11 0 t11 0 t11 0" />
           </g>
 
+          {/* Brazos (se dibujan antes del cuerpo para que queden "pegados" detrás) */}
+          <rect x="72" y="200" width="28" height="72" rx="14" fill="url(#rb-body)" />
+          <g className={`robot__arm ${waving ? 'robot__arm--wave' : ''}`}>
+            <rect x="200" y="200" width="28" height="72" rx="14" fill="url(#rb-body)" />
+          </g>
+
           {/* Cuerpo */}
           <rect x="95" y="190" width="110" height="105" rx="40" fill="url(#rb-body)" />
           {/* C de Crisani en el pecho */}
@@ -116,13 +122,6 @@ export default function Robot({ size = 360, message }) {
             <path d="M87.82 79.55 A48 48 0 0 1 21.11 88.33 L32.67 73.00 A28.80 28.80 0 0 0 72.69 67.73 Z" fill="#13B7D4" />
             <path d="M16.66 84.53 A48 48 0 0 1 14.33 17.88 L28.60 30.73 A28.80 28.80 0 0 0 29.99 70.72 Z" fill="#2D67E6" />
             <path d="M18.51 13.77 A48 48 0 0 1 85.67 17.88 L71.40 30.73 A28.80 28.80 0 0 0 31.11 28.26 Z" fill="#5248E0" />
-          </g>
-
-          {/* Brazo izquierdo */}
-          <rect x="62" y="205" width="26" height="70" rx="13" fill="url(#rb-body)" />
-          {/* Brazo derecho (saluda) */}
-          <g className={`robot__arm ${waving ? 'robot__arm--wave' : ''}`}>
-            <rect x="212" y="205" width="26" height="70" rx="13" fill="url(#rb-body)" />
           </g>
 
           {/* Propulsor */}

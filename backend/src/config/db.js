@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { ensureSeed } from '../scripts/ensureSeed.js';
 
 // Guardamos la conexión para reusarla. En Vercel cada request puede
 // "despertar" la función, y así no abrimos una conexión nueva cada vez.
@@ -12,8 +13,12 @@ export function connectDB() {
   if (!connection) {
     connection = mongoose
       .connect(uri)
-      .then((m) => {
+      .then(async (m) => {
         console.log('✅ Conectado a MongoDB');
+        // La primera vez crea los admins y carga el contenido inicial
+        await ensureSeed({ log: console.log }).catch((err) =>
+          console.error('⚠️  No se pudieron cargar los datos iniciales:', err.message)
+        );
         return m;
       })
       .catch((err) => {
