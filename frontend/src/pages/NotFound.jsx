@@ -7,8 +7,8 @@ export default function NotFound() {
   return (
     <section className="section notfound">
       <Robot size={220} />
-      <h1 className="section-title">404 · {t('notFound.title')}</h1>
-      <Link to="/" className="btn btn--primary">
+      <h1 className="page-intro__title">404 · {t('notFound.title')}</h1>
+      <Link to="/" className="btn btn--blue">
         {t('notFound.back')}
       </Link>
     </section>

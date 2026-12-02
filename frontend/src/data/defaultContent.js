@@ -50,34 +50,40 @@ export const services = [
 
 export const projects = [
   {
-    title: 'Escape1',
+    title: 'Infinit Indumentaria',
     order: 1,
+    category: { es: 'Tienda online', en: 'Online store' },
+    description: {
+      es: 'Tienda de ropa de hombre con catálogo, buscador, filtros por categoría, favoritos y carrito. El pedido sale armado por WhatsApp.',
+      en: "Men's clothing store with a catalog, search, category filters, favorites and a cart. Orders are sent ready-made through WhatsApp.",
+    },
+    image: '/proyectos/infinit.jpg',
+    url: 'https://infinit-indumentaria.netlify.app/',
+    tags: ['HTML', 'Tailwind', 'JavaScript'],
+  },
+  {
+    title: 'Control de stock',
+    order: 2,
+    category: { es: 'Sistema a medida', en: 'Custom system' },
+    description: {
+      es: 'Inventario para un negocio chico: avisa qué productos están por debajo del mínimo, registra entradas y salidas, y exporta todo a Excel.',
+      en: 'Inventory for a small business: flags products below minimum stock, logs ins and outs, and exports everything to Excel.',
+    },
+    image: '/proyectos/control-stock.jpg',
+    url: 'https://crisballespin15.github.io/control-stock/',
+    tags: ['JavaScript', 'localStorage'],
+  },
+  {
+    title: 'Escape1',
+    order: 3,
     category: { es: 'Página web', en: 'Website' },
     description: {
       es: 'Web para un taller de escapes, con sus servicios y forma de contacto.',
       en: 'Website for an exhaust repair shop, with its services and contact info.',
     },
-    tags: ['React', 'Web'],
-  },
-  {
-    title: 'Infinit Indumentaria',
-    order: 2,
-    category: { es: 'Tienda online', en: 'Online store' },
-    description: {
-      es: 'Tienda online de ropa con catálogo de productos.',
-      en: 'Online clothing store with a product catalog.',
-    },
-    tags: ['E-commerce'],
-  },
-  {
-    title: 'Control de stock',
-    order: 3,
-    category: { es: 'Sistema a medida', en: 'Custom system' },
-    description: {
-      es: 'Sistema para llevar el stock de un negocio: productos, entradas y salidas.',
-      en: 'System to manage a business inventory: products, ins and outs.',
-    },
-    tags: ['Sistema', 'Stock'],
+    image: '',
+    url: '',
+    tags: ['Web'],
   },
   {
     title: 'TurnoTaller',
@@ -87,6 +93,8 @@ export const projects = [
       es: 'Sistema de turnos para talleres.',
       en: 'Appointment booking system for workshops.',
     },
-    tags: ['Sistema', 'Turnos'],
+    image: '',
+    url: '',
+    tags: ['Turnos'],
   },
 ];

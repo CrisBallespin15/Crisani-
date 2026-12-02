@@ -17,11 +17,11 @@ Página web oficial de **Crisani Software**, empresa de desarrollo de Tucumán, 
 ```
 Crisani-/
 ├── frontend/                 ← la web (React + Vite)
-│   ├── public/               ← archivos estáticos (favicon)
+│   ├── public/               ← favicon y capturas de proyectos (proyectos/)
 │   ├── src/
 │   │   ├── components/
 │   │   │   ├── layout/       ← Navbar, Footer, ProtectedRoute
-│   │   │   └── ui/           ← Logo, Robot, íconos, animación de aparición
+│   │   │   └── ui/           ← Logo, Robot, íconos, PageIntro, Reveal (capturas), Tricolor
 │   │   ├── context/          ← tema claro/oscuro, idioma ES/EN, sesión admin
 │   │   ├── data/             ← datos de la empresa y contenido por defecto
 │   │   ├── hooks/            ← useContent (trae datos de la API)

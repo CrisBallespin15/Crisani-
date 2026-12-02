@@ -1,14 +1,18 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
-// Aparición suave (fade + leve subida) cuando el contenido entra en pantalla
-export default function Reveal({ children, delay = 0, className = '' }) {
+// Revela una imagen "destapándola" de arriba hacia abajo cuando entra en pantalla.
+// Se usa solo para las capturas de los proyectos.
+export default function Reveal({ children, className = '' }) {
+  const reduce = useReducedMotion();
+  if (reduce) return <div className={className}>{children}</div>;
+
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.5, delay, ease: 'easeOut' }}
+      initial={{ clipPath: 'inset(0 0 100% 0)' }}
+      whileInView={{ clipPath: 'inset(0 0 0% 0)' }}
+      viewport={{ once: true, margin: '-80px' }}
+      transition={{ duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
     >
       {children}
     </motion.div>
