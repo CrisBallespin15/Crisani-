@@ -30,13 +30,13 @@ export default function Contact() {
   };
 
   return (
-    <section className="section contact" id="contacto">
+    <section className="section contact">
       <div className="container">
         <SectionHeader kicker={t('contact.kicker')} title={t('contact.title')} subtitle={t('contact.subtitle')} />
 
         <Reveal className="contact__dm">
-          <LogoRing size={90} spin className="contact__ring" />
-          <a className="btn btn--primary btn--xl btn--glow" href={SITE.dmUrl} target="_blank" rel="noreferrer">
+          <LogoRing size={72} className="contact__ring" />
+          <a className="btn btn--primary btn--xl" href={SITE.dmUrl} target="_blank" rel="noreferrer">
             <Icon name="instagram" size={24} /> {t('contact.dm')}
           </a>
           <span className="contact__handle">@{SITE.instagram}</span>

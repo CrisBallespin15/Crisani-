@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Reveal from '../components/ui/Reveal.jsx';
+import Page from '../components/layout/Page.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { api } from '../services/api.js';
 
@@ -18,7 +19,8 @@ export default function BlogPost() {
   }, [slug]);
 
   return (
-    <section className="section page-top">
+    <Page>
+    <section className="section">
       <div className="container container--narrow">
         <Link to="/blog" className="link-arrow">
           {t('blog.back')}
@@ -44,5 +46,6 @@ export default function BlogPost() {
         )}
       </div>
     </section>
+    </Page>
   );
 }

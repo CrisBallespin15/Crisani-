@@ -34,7 +34,7 @@ Después entrás a GitHub y te aparece el botón **"Compare & pull request"**. A
 - Si hay conflicto con `main`, hacé `git pull origin main` en tu rama y resolvelo antes de pedir revisión.
 
 ## Dónde va cada cosa
-- **Una sección nueva del inicio** → `frontend/src/sections/`, y la sumás en `pages/Home.jsx`.
+- **Una página nueva** → componente en `frontend/src/pages/`, ruta en `App.jsx` y link en `NAV_LINKS` (`components/layout/Navbar.jsx`).
 - **Textos** → siempre en `frontend/src/i18n/es.js` **y** en `en.js`. No escribas textos sueltos en los componentes.
 - **Colores** → variables de `frontend/src/styles/global.css` (`--turq`, `--blue`, `--violet`…).
 - **Una ruta nueva de la API** → modelo en `backend/src/models/`, lógica en `controllers/` y ruta en `routes/index.js`.

@@ -19,6 +19,13 @@ const es = {
     ctaSecondary: 'Ver proyectos',
     robotHello: '¡Hola! Soy el robot de Crisani 👋',
   },
+  home: {
+    servicesMore: 'Ver todos los servicios',
+    projectsMore: 'Ver todos los proyectos',
+    ctaTitle: '¿Tenés un proyecto en mente?',
+    ctaText: 'Contanos qué necesitás y te armamos una propuesta a medida.',
+    ctaContact: 'Ir a contacto',
+  },
   services: {
     kicker: 'Servicios',
     title: 'Lo que hacemos',
