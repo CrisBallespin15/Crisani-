@@ -1,7 +1,6 @@
 import Page from '../components/layout/Page.jsx';
 import PageIntro from '../components/ui/PageIntro.jsx';
 import Services from '../sections/Services.jsx';
-import CtaBand from '../sections/CtaBand.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 
 export default function ServicesPage() {
@@ -14,7 +13,6 @@ export default function ServicesPage() {
           <Services />
         </div>
       </section>
-      <CtaBand />
     </Page>
   );
 }

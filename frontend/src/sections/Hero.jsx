@@ -1,88 +1,94 @@
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 
 import Robot from '../components/ui/Robot.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import Tricolor from '../components/ui/Tricolor.jsx';
+import Magnetic from '../components/fx/Magnetic.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
-import { useContent } from '../hooks/useContent.js';
-import { services as defaultServices } from '../data/defaultContent.js';
 import { SITE } from '../data/site.js';
 
 const EASE = [0.22, 1, 0.36, 1];
 
-// La única animación "de entrada" de la web: el título aparece línea por línea
-// y después entran el texto, los botones y el robot.
+// Inicio: el título entra línea por línea. Al scrollear, el bloque azul se achica
+// hasta quedar como una tarjeta redondeada, y el robot sube más rápido que el texto.
 export default function Hero() {
-  const { t, l } = useLanguage();
+  const { t } = useLanguage();
   const reduce = useReducedMotion();
-  const { data: services } = useContent('/services', defaultServices);
+  const ref = useRef(null);
   const lines = t('hero.lines');
+
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const scale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 0.88]);
+  const radius = useTransform(scrollYProgress, [0, 0.4], [0, reduce ? 0 : 40]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 120]);
+  const robotY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -180]);
+  const robotRotate = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -12]);
 
   const after = (delay) =>
     reduce
       ? {}
       : {
-          initial: { opacity: 0, y: 12 },
+          initial: { opacity: 0, y: 14 },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.6, delay, ease: EASE },
+          transition: { duration: 0.7, delay, ease: EASE },
         };
 
   return (
-    <section className="hero">
-      <div className="container hero__grid">
-        <div className="hero__text">
-          <Tricolor className="hero__tricolor" />
+    <section className="hero" ref={ref}>
+      <motion.div className="hero__card" style={{ scale, borderRadius: radius }}>
+        <div className="container hero__grid">
+          <motion.div className="hero__text" style={{ y: textY }}>
+            <motion.div {...after(0)}>
+              <Tricolor className="hero__tricolor" />
+            </motion.div>
 
-          <h1 className="hero__title">
-            {lines.map((line, i) => (
-              <span className="hero__mask" key={line}>
-                <motion.span
-                  className="hero__line"
-                  initial={reduce ? false : { y: '105%' }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.1 + i * 0.12, ease: EASE }}
-                >
-                  {line}
-                </motion.span>
-              </span>
-            ))}
-          </h1>
+            <h1 className="hero__title">
+              {lines.map((line, i) => (
+                <span className="hero__mask" key={line}>
+                  <motion.span
+                    className="hero__line"
+                    initial={reduce ? false : { y: '110%', rotate: 3 }}
+                    animate={{ y: 0, rotate: 0 }}
+                    transition={{ duration: 0.9, delay: 0.1 + i * 0.12, ease: EASE }}
+                  >
+                    {line}
+                  </motion.span>
+                </span>
+              ))}
+            </h1>
 
-          <motion.p className="hero__subtitle" {...after(0.55)}>
-            {t('hero.subtitle')}
-          </motion.p>
+            <motion.p className="hero__subtitle" {...after(0.6)}>
+              {t('hero.subtitle')}
+            </motion.p>
 
-          <motion.div className="hero__ctas" {...after(0.65)}>
-            <a className="btn btn--white" href={SITE.dmUrl} target="_blank" rel="noreferrer">
-              <Icon name="instagram" size={20} />
-              {t('hero.ctaPrimary')}
-            </a>
-            <Link className="btn btn--on-blue" to="/proyectos">
-              {t('hero.ctaSecondary')}
-            </Link>
+            <motion.div className="hero__ctas" {...after(0.7)}>
+              <Magnetic>
+                <a className="btn btn--white btn--fill" href={SITE.dmUrl} target="_blank" rel="noreferrer">
+                  <Icon name="instagram" size={20} />
+                  <span>{t('hero.ctaPrimary')}</span>
+                </a>
+              </Magnetic>
+              <Magnetic>
+                <Link className="btn btn--on-blue btn--fill" to="/proyectos">
+                  <span>{t('hero.ctaSecondary')}</span>
+                </Link>
+              </Magnetic>
+            </motion.div>
+          </motion.div>
+
+          <motion.div className="hero__robot" style={{ y: robotY, rotate: robotRotate }}>
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 80, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 1.1, delay: 0.35, ease: EASE }}
+            >
+              <Robot size={340} message={t('hero.robotHello')} />
+            </motion.div>
           </motion.div>
         </div>
-
-        <motion.div
-          className="hero__robot"
-          initial={reduce ? false : { opacity: 0, y: 60 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.35, ease: EASE }}
-        >
-          <Robot size={330} message={t('hero.robotHello')} />
-        </motion.div>
-      </div>
-
-      <motion.nav className="hero__strip" aria-label={t('nav.services')} {...after(0.85)}>
-        <div className="container hero__strip-inner">
-          {services.map((service, i) => (
-            <Link key={service._id || i} to="/servicios" className="hero__strip-link">
-              {l(service.title)}
-            </Link>
-          ))}
-        </div>
-      </motion.nav>
+      </motion.div>
     </section>
   );
 }

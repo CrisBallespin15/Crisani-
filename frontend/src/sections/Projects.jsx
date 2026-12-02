@@ -1,11 +1,15 @@
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import Reveal from '../components/ui/Reveal.jsx';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import Icon from '../components/ui/Icon.jsx';
+import Magnetic from '../components/fx/Magnetic.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useContent } from '../hooks/useContent.js';
 import { projects as defaultProjects } from '../data/defaultContent.js';
 
-// Muestra la URL limpia en la barra del "navegador"
+// Colores de fondo de cada tarjeta (se repiten en ciclo)
+const THEMES = ['blue', 'ink', 'violet', 'turq'];
+
 function hostOf(url) {
   try {
     const u = new URL(url);
@@ -15,7 +19,6 @@ function hostOf(url) {
   }
 }
 
-// Captura del proyecto dentro de una ventana de navegador
 function Shot({ project, soon }) {
   return (
     <div className="shot">
@@ -28,9 +31,9 @@ function Shot({ project, soon }) {
         <span className="shot__url">{hostOf(project.url) || project.title.toLowerCase()}</span>
       </div>
       {project.image ? (
-        <Reveal className="shot__img">
+        <div className="shot__img">
           <img src={project.image} alt={project.title} loading="lazy" />
-        </Reveal>
+        </div>
       ) : (
         <div className="shot__empty">
           <span>{project.title}</span>
@@ -41,38 +44,64 @@ function Shot({ project, soon }) {
   );
 }
 
+// Una tarjeta: queda "pegada" arriba y se achica cuando la siguiente se le apila encima
+function StackCard({ project, index, total, progress }) {
+  const { t, l } = useLanguage();
+  const reduce = useReducedMotion();
+  const targetScale = 1 - (total - 1 - index) * 0.05;
+  const scale = useTransform(progress, [index / total, 1], [1, reduce ? 1 : targetScale]);
+  const imgScale = useTransform(progress, [index / total, (index + 1) / total], [1.12, 1]);
+
+  return (
+    <div className="stack__slot" style={{ top: `calc(90px + ${index * 22}px)` }}>
+      <motion.article className={`stack__card stack__card--${THEMES[index % THEMES.length]}`} style={{ scale }}>
+        <div className="stack__info">
+          <p className="stack__type">{l(project.category)}</p>
+          <h3 className="stack__name">{project.title}</h3>
+          <p className="stack__desc">{l(project.description)}</p>
+          {project.tags?.length > 0 && (
+            <ul className="stack__tags">
+              {project.tags.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+          )}
+          {project.url && (
+            <Magnetic>
+              <a className="btn btn--white btn--fill" href={project.url} target="_blank" rel="noreferrer">
+                <span>{t('projects.visit')}</span>
+                <Icon name="external" size={16} />
+              </a>
+            </Magnetic>
+          )}
+        </div>
+        <motion.div className="stack__media" style={{ scale: reduce ? 1 : imgScale }}>
+          <Shot project={project} soon={t('projects.soon')} />
+        </motion.div>
+      </motion.article>
+    </div>
+  );
+}
+
 // onlyWithImage: en el inicio mostramos solo los que tienen captura
 export default function Projects({ limit, onlyWithImage = false }) {
-  const { t, l } = useLanguage();
   const { data } = useContent('/projects', defaultProjects);
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
 
   let projects = onlyWithImage ? data.filter((p) => p.image) : data;
   if (limit) projects = projects.slice(0, limit);
 
   return (
-    <div className="works container">
+    <div className="stack container" ref={ref}>
       {projects.map((project, i) => (
-        <article key={project._id || i} className="work">
-          <Shot project={project} soon={t('projects.soon')} />
-          <div className="work__info">
-            <p className="work__type">{l(project.category)}</p>
-            <h3 className="work__name">{project.title}</h3>
-            <p className="work__desc">{l(project.description)}</p>
-            {project.tags?.length > 0 && (
-              <ul className="work__tags">
-                {project.tags.map((tag) => (
-                  <li key={tag}>{tag}</li>
-                ))}
-              </ul>
-            )}
-            {project.url && (
-              <a className="text-link" href={project.url} target="_blank" rel="noreferrer">
-                {t('projects.visit')}
-                <Icon name="external" size={16} />
-              </a>
-            )}
-          </div>
-        </article>
+        <StackCard
+          key={project._id || i}
+          project={project}
+          index={i}
+          total={projects.length}
+          progress={scrollYProgress}
+        />
       ))}
     </div>
   );

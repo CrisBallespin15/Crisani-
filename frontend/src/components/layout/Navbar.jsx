@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useMotionValueEvent } from 'framer-motion';
+import Magnetic from '../fx/Magnetic.jsx';
 
 import Logo from '../ui/Logo.jsx';
 import Icon from '../ui/Icon.jsx';
@@ -13,7 +14,6 @@ export const NAV_LINKS = [
   { id: 'projects', to: '/proyectos' },
   { id: 'process', to: '/como-trabajamos' },
   { id: 'about', to: '/nosotros' },
-  { id: 'blog', to: '/blog' },
   { id: 'contact', to: '/contacto' },
 ];
 
@@ -23,21 +23,27 @@ export default function Navbar() {
   const { t, lang, toggleLang } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const { scrollY } = useScroll();
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
-    onScroll();
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  // Se esconde al bajar y vuelve a aparecer al subir
+  useMotionValueEvent(scrollY, 'change', (y) => {
+    const prev = scrollY.getPrevious() ?? 0;
+    setScrolled(y > 10);
+    setHidden(y > prev && y > 200);
+  });
 
   // Cierra el menú del celu al cambiar de página
   useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <header className={`navbar ${scrolled || open ? 'navbar--scrolled' : ''}`}>
+    <motion.header
+      className={`navbar ${scrolled || open ? 'navbar--scrolled' : ''}`}
+      animate={{ y: hidden && !open ? '-100%' : '0%' }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+    >
       <div className="container navbar__inner">
         <Link to="/" className="navbar__brand" aria-label="Crisani Software">
           <Logo size={30} />
@@ -62,9 +68,11 @@ export default function Navbar() {
           >
             <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={20} />
           </button>
-          <a className="btn btn--primary btn--sm navbar__cta" href={SITE.dmUrl} target="_blank" rel="noreferrer">
-            {t('nav.cta')}
-          </a>
+          <Magnetic className="navbar__cta">
+            <a className="btn btn--primary btn--sm btn--fill" href={SITE.dmUrl} target="_blank" rel="noreferrer">
+              <span>{t('nav.cta')}</span>
+            </a>
+          </Magnetic>
           <button className="icon-btn navbar__burger" onClick={() => setOpen((o) => !o)} aria-label="Menú">
             <Icon name={open ? 'close' : 'menu'} size={22} />
           </button>
@@ -91,6 +99,6 @@ export default function Navbar() {
           </motion.nav>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

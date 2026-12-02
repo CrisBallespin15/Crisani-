@@ -44,9 +44,10 @@ const en = {
     ],
   },
   about: {
-    title: 'CRI + SA + NI',
-    intro:
-      "Crisani comes from our names: Cristian, Said and Nico. We're friends studying Programming at UTN Facultad Regional Tucumán and we do everything together: design, code and look after our clients.",
+    title: 'About us',
+    intro: '',
+    story:
+      "Crisani comes from three names: Cristian, Said and Nico. We're friends studying programming at UTN Tucumán, and we decided to start our own software company. We design, code and look after you ourselves, with no middlemen.",
     role: 'Co-founder and developer',
   },
   contact: {
@@ -77,6 +78,8 @@ const en = {
     notFound: "We couldn't find this post.",
   },
   footer: {
+    bigCta: "Shall we start?",
+    bigCtaSub: "Message us on Instagram and let us talk",
     tagline: 'Software development from Tucumán for all of Argentina.',
     rights: 'All rights reserved.',
   },
