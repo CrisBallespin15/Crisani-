@@ -1,0 +1,37 @@
+# Cómo trabajamos en este repo
+
+## La primera vez
+```bash
+git clone https://github.com/CrisBallespin15/Crisani-.git
+cd Crisani-
+```
+
+## Cada vez que arrancás algo nuevo
+```bash
+git checkout main          # te parás en la rama principal
+git pull                   # bajás lo último que subieron los demás
+git checkout -b nombre-de-tu-rama   # creás tu rama
+```
+
+### Nombres de ramas
+- `feature/...` → algo nuevo (ej: `feature/seccion-proyectos`)
+- `fix/...` → arreglar un error (ej: `fix/menu-celular`)
+- `estilo/...` → cambios de diseño (ej: `estilo/colores-header`)
+
+## Guardar y subir tus cambios
+```bash
+git add .
+git commit -m "Agrega sección de proyectos"
+git push -u origin nombre-de-tu-rama
+```
+Después entrás a GitHub y te aparece el botón **"Compare & pull request"**. Abrís el Pull Request y le pedís a otro socio que lo revise.
+
+## Reglas
+- **No hacer push directo a `main`.** Todo entra por Pull Request.
+- Un Pull Request = una sola cosa (no mezclar 5 cambios distintos).
+- Mensajes de commit claros, en español, que digan qué hace el cambio.
+- Antes de abrir el PR, probá que la página ande en la compu y en el celu.
+- Si hay conflicto con `main`, hacé `git pull origin main` en tu rama y resolvelo antes de pedir revisión.
+
+## Para coordinar
+Usamos la pestaña **Issues** de GitHub para anotar tareas. Si vas a hacer una, asignátela así nadie la hace dos veces.
