@@ -16,7 +16,8 @@ export async function ensureSeed({ log = () => {} } = {}) {
   log(`Admins: reseteo de contraseñas ${reset ? 'ACTIVADO' : 'desactivado'}`);
 
   for (const admin of admins) {
-    const password = (process.env[admin.envKey] || '').trim();
+    const key = admin.envKeys.find((k) => (process.env[k] || '').trim());
+    const password = key ? process.env[key].trim() : '';
     const existing = await User.findOne({ username: admin.username }).select('+password');
     if (existing) {
       if (reset && password) {
@@ -27,7 +28,7 @@ export async function ensureSeed({ log = () => {} } = {}) {
       continue;
     }
     if (!password) {
-      log(`⚠️  Falta ${admin.envKey}: no se crea el admin "${admin.username}"`);
+      log(`⚠️  Falta ${admin.envKeys[0]}: no se crea el admin "${admin.username}"`);
       continue;
     }
     await User.create({ name: admin.name, username: admin.username, password });
