@@ -83,6 +83,7 @@ export const projects = [
     },
     image: '/img/proyectos/control-stock.jpg',
     url: 'https://crisballespin15.github.io/control-stock/',
+    demo: true,
     tags: ['Alertas de stock bajo', 'Entradas y salidas', 'Exporta a Excel'],
   },
   {
