@@ -1,0 +1,92 @@
+// Contenido por defecto (se usa si el backend no está prendido).
+// Es una copia de backend/src/scripts/seedData.js: si cambiás uno, cambiá el otro.
+export const services = [
+  {
+    icon: 'web',
+    order: 1,
+    title: { es: 'Páginas web', en: 'Websites' },
+    description: {
+      es: 'Sitios rápidos, modernos y adaptados al celu para que tu negocio aparezca en internet.',
+      en: 'Fast, modern, mobile-friendly websites so your business shows up online.',
+    },
+  },
+  {
+    icon: 'store',
+    order: 2,
+    title: { es: 'Tiendas online', en: 'Online stores' },
+    description: {
+      es: 'Catálogos y tiendas para que vendas tus productos las 24 horas.',
+      en: 'Catalogs and stores so you can sell your products 24/7.',
+    },
+  },
+  {
+    icon: 'system',
+    order: 3,
+    title: { es: 'Sistemas a medida', en: 'Custom systems' },
+    description: {
+      es: 'Control de stock, turnos y gestión, pensados para cómo trabaja tu negocio.',
+      en: 'Stock control, bookings and management, built around how your business works.',
+    },
+  },
+  {
+    icon: 'gym',
+    order: 4,
+    title: { es: 'GymControl', en: 'GymControl' },
+    description: {
+      es: 'Sistema para gimnasios: socios, cuotas y control de acceso en un solo lugar.',
+      en: 'Gym management system: members, fees and access control in one place.',
+    },
+  },
+  {
+    icon: 'support',
+    order: 5,
+    title: { es: 'Soporte y mantenimiento', en: 'Support & maintenance' },
+    description: {
+      es: 'Mantenemos tu web o sistema al día y te ayudamos cuando lo necesitás.',
+      en: 'We keep your site or system up to date and help you whenever you need it.',
+    },
+  },
+];
+
+export const projects = [
+  {
+    title: 'Escape1',
+    order: 1,
+    category: { es: 'Página web', en: 'Website' },
+    description: {
+      es: 'Web para un taller de escapes, con sus servicios y forma de contacto.',
+      en: 'Website for an exhaust repair shop, with its services and contact info.',
+    },
+    tags: ['React', 'Web'],
+  },
+  {
+    title: 'Infinit Indumentaria',
+    order: 2,
+    category: { es: 'Tienda online', en: 'Online store' },
+    description: {
+      es: 'Tienda online de ropa con catálogo de productos.',
+      en: 'Online clothing store with a product catalog.',
+    },
+    tags: ['E-commerce'],
+  },
+  {
+    title: 'Control de stock',
+    order: 3,
+    category: { es: 'Sistema a medida', en: 'Custom system' },
+    description: {
+      es: 'Sistema para llevar el stock de un negocio: productos, entradas y salidas.',
+      en: 'System to manage a business inventory: products, ins and outs.',
+    },
+    tags: ['Sistema', 'Stock'],
+  },
+  {
+    title: 'TurnoTaller',
+    order: 4,
+    category: { es: 'Sistema a medida', en: 'Custom system' },
+    description: {
+      es: 'Sistema de turnos para talleres.',
+      en: 'Appointment booking system for workshops.',
+    },
+    tags: ['Sistema', 'Turnos'],
+  },
+];
