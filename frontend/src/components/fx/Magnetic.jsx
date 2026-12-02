@@ -11,7 +11,8 @@ export default function Magnetic({ children, strength = 0.3, className = '' }) {
   const sy = useSpring(y, { stiffness: 200, damping: 15, mass: 0.3 });
 
   const onMove = (e) => {
-    if (reduce) return;
+    // En pantallas táctiles no tiene sentido (y molesta al tocar)
+    if (reduce || e.pointerType !== 'mouse') return;
     const box = ref.current.getBoundingClientRect();
     x.set((e.clientX - (box.left + box.width / 2)) * strength);
     y.set((e.clientY - (box.top + box.height / 2)) * strength);

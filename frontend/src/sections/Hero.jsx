@@ -8,6 +8,7 @@ import Tricolor from '../components/ui/Tricolor.jsx';
 import Magnetic from '../components/fx/Magnetic.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { SITE } from '../data/site.js';
+import { useMediaQuery } from '../hooks/useMediaQuery.js';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -16,15 +17,16 @@ const EASE = [0.22, 1, 0.36, 1];
 export default function Hero() {
   const { t } = useLanguage();
   const reduce = useReducedMotion();
+  const mobile = useMediaQuery('(max-width: 1020px)');
   const ref = useRef(null);
   const lines = t('hero.lines');
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const scale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 0.88]);
-  const radius = useTransform(scrollYProgress, [0, 0.4], [0, reduce ? 0 : 40]);
-  const textY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 120]);
-  const robotY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -180]);
-  const robotRotate = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -12]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : mobile ? 0.95 : 0.88]);
+  const radius = useTransform(scrollYProgress, [0, 0.4], [0, reduce ? 0 : mobile ? 24 : 40]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, reduce || mobile ? 0 : 120]);
+  const robotY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : mobile ? -60 : -180]);
+  const robotRotate = useTransform(scrollYProgress, [0, 1], [0, reduce || mobile ? 0 : -12]);
 
   const after = (delay) =>
     reduce
@@ -84,7 +86,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 1.1, delay: 0.35, ease: EASE }}
             >
-              <Robot size={340} message={t('hero.robotHello')} />
+              <Robot size={mobile ? 170 : 340} message={t('hero.robotHello')} />
             </motion.div>
           </motion.div>
         </div>

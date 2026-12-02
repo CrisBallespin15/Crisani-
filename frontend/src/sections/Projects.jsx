@@ -5,6 +5,7 @@ import Icon from '../components/ui/Icon.jsx';
 import Magnetic from '../components/fx/Magnetic.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useContent } from '../hooks/useContent.js';
+import { useMediaQuery } from '../hooks/useMediaQuery.js';
 import { projects as defaultProjects } from '../data/defaultContent.js';
 
 // Colores de fondo de cada tarjeta (se repiten en ciclo)
@@ -45,15 +46,15 @@ function Shot({ project, soon }) {
 }
 
 // Una tarjeta: queda "pegada" arriba y se achica cuando la siguiente se le apila encima
-function StackCard({ project, index, total, progress }) {
+function StackCard({ project, index, total, progress, still }) {
   const { t, l } = useLanguage();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotion() || still;
   const targetScale = 1 - (total - 1 - index) * 0.05;
   const scale = useTransform(progress, [index / total, 1], [1, reduce ? 1 : targetScale]);
   const imgScale = useTransform(progress, [index / total, (index + 1) / total], [1.12, 1]);
 
   return (
-    <div className="stack__slot" style={{ top: `calc(90px + ${index * 22}px)` }}>
+    <div className="stack__slot" style={still ? undefined : { top: `calc(90px + ${index * 22}px)` }}>
       <motion.article className={`stack__card stack__card--${THEMES[index % THEMES.length]}`} style={{ scale }}>
         <div className="stack__info">
           <p className="stack__type">{l(project.category)}</p>
@@ -86,6 +87,8 @@ function StackCard({ project, index, total, progress }) {
 // onlyWithImage: en el inicio mostramos solo los que tienen captura
 export default function Projects({ limit, onlyWithImage = false }) {
   const { data } = useContent('/projects', defaultProjects);
+  // En celu las tarjetas van una debajo de otra, sin apilarse (es más cómodo de leer)
+  const mobile = useMediaQuery('(max-width: 1020px)');
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
 
@@ -101,6 +104,7 @@ export default function Projects({ limit, onlyWithImage = false }) {
           index={i}
           total={projects.length}
           progress={scrollYProgress}
+          still={mobile}
         />
       ))}
     </div>

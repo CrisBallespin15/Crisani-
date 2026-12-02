@@ -55,6 +55,11 @@
   box-sizing: border-box;
 }
 
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   font-family: 'Archivo', system-ui, sans-serif;
@@ -794,8 +799,40 @@ p {
 
 .steps--vertical {
   display: grid;
-  gap: 2.5rem;
+  gap: 1rem;
   padding-bottom: 5rem;
+}
+
+.steps--vertical .step {
+  padding: 2rem;
+  border-radius: 24px;
+  color: #fff;
+}
+
+.steps--vertical .step:nth-child(1) {
+  background: var(--turq);
+}
+
+.steps--vertical .step:nth-child(2) {
+  background: var(--blue);
+}
+
+.steps--vertical .step:nth-child(3) {
+  background: var(--violet);
+}
+
+.steps--vertical .step:nth-child(4) {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.steps--vertical .step__num,
+.steps--vertical .step__text {
+  color: inherit;
+}
+
+.steps--vertical .step__text {
+  opacity: 0.85;
 }
 
 .hscroll {
@@ -1648,8 +1685,12 @@ textarea {
     justify-content: flex-start;
   }
 
-  .hero__robot .robot {
-    width: 200px !important;
+  .hero__robot .robot__bubble {
+    right: auto;
+    left: 160px;
+    top: 24px;
+    width: max-content;
+    max-width: 180px;
   }
 
   .split,
@@ -1663,9 +1704,9 @@ textarea {
   }
 
   .stack__slot {
+    position: relative;
     height: auto;
-    min-height: 0;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
   }
 
   .stack__card {
@@ -1704,6 +1745,80 @@ textarea {
 @media (max-width: 640px) {
   .container {
     width: min(1200px, 100% - 2rem);
+  }
+
+  .navbar__brand .logo__soft {
+    display: none;
+  }
+
+  .navbar__inner {
+    height: 64px;
+  }
+
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .hero__grid {
+    gap: 1rem;
+    padding: 1.5rem 0 3rem;
+  }
+
+  .hero__tricolor {
+    margin-bottom: 1.2rem;
+  }
+
+  .hero__title {
+    font-size: clamp(1.9rem, 8.4vw, 2.6rem);
+  }
+
+  .hero__subtitle {
+    margin-top: 1.2rem;
+    font-size: 1.02rem;
+  }
+
+  .hero__ctas,
+  .hero__ctas .magnetic,
+  .hero__ctas .btn {
+    width: 100%;
+  }
+
+  .stack__card {
+    padding: 1.5rem;
+  }
+
+  .stack__name {
+    font-size: 1.9rem;
+  }
+
+  .stack__card .magnetic,
+  .stack__card .btn,
+  .footer__cta .magnetic,
+  .footer__cta .btn {
+    width: 100%;
+  }
+
+  .footer__cta {
+    padding: 2.2rem 0;
+  }
+
+  .scroll-text {
+    font-size: 1.45rem;
+  }
+
+  .steps--vertical .step {
+    padding: 1.6rem;
+    border-radius: 20px;
+  }
+
+  .mobile-menu .navbar__link {
+    padding: 0.85rem 0;
+    font-size: 1.35rem;
+    font-stretch: 115%;
+    font-weight: 700;
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
   }
 
   .block {
