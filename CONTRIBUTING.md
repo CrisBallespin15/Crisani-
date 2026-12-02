@@ -33,5 +33,12 @@ Después entrás a GitHub y te aparece el botón **"Compare & pull request"**. A
 - Antes de abrir el PR, probá que la página ande en la compu y en el celu.
 - Si hay conflicto con `main`, hacé `git pull origin main` en tu rama y resolvelo antes de pedir revisión.
 
+## Dónde va cada cosa
+- **Una sección nueva del inicio** → `frontend/src/sections/`, y la sumás en `pages/Home.jsx`.
+- **Textos** → siempre en `frontend/src/i18n/es.js` **y** en `en.js`. No escribas textos sueltos en los componentes.
+- **Colores** → variables de `frontend/src/styles/global.css` (`--turq`, `--blue`, `--violet`…).
+- **Una ruta nueva de la API** → modelo en `backend/src/models/`, lógica en `controllers/` y ruta en `routes/index.js`.
+- **Claves y contraseñas** → solo en `.env`, que nunca se sube. Si agregás una variable nueva, sumala también a `.env.example`.
+
 ## Para coordinar
 Usamos la pestaña **Issues** de GitHub para anotar tareas. Si vas a hacer una, asignátela así nadie la hace dos veces.
