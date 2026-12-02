@@ -15,6 +15,7 @@ import ContactPage from './pages/ContactPage.jsx';
 import Blog from './pages/Blog.jsx';
 import BlogPost from './pages/BlogPost.jsx';
 import NotFound from './pages/NotFound.jsx';
+import LegalPage from './pages/LegalPage.jsx';
 import Login from './pages/admin/Login.jsx';
 import Dashboard from './pages/admin/Dashboard.jsx';
 
@@ -34,6 +35,8 @@ export default function App() {
           <Route path="/como-trabajamos" element={<ProcessPage />} />
           <Route path="/nosotros" element={<AboutPage />} />
           <Route path="/contacto" element={<ContactPage />} />
+          <Route path="/privacidad" element={<LegalPage doc="privacy" />} />
+          <Route path="/terminos" element={<LegalPage doc="terms" />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/admin/login" element={<Login />} />

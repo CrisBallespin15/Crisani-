@@ -62,6 +62,8 @@ const es = {
     contact: 'Email o usuario de Instagram',
     business: 'Tu negocio (opcional)',
     message: '¿Qué necesitás?',
+    privacyPre: 'Al enviar la consulta aceptás nuestra',
+    privacyLink: 'política de privacidad',
     send: 'Enviar consulta',
     sending: 'Enviando…',
     ok: 'Recibimos tu consulta. Te respondemos pronto.',
@@ -97,6 +99,8 @@ const es = {
     typing: 'El robot está escribiendo',
   },
   footer: {
+    privacy: 'Privacidad',
+    terms: 'Términos',
     team: 'Acceso equipo',
     pages: 'Páginas',
     follow: 'Seguinos',

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import Icon from '../components/ui/Icon.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { api } from '../services/api.js';
@@ -58,6 +59,9 @@ export default function Contact() {
         <button className="btn btn--ink" type="submit" disabled={status === 'sending'}>
           {status === 'sending' ? t('contact.sending') : t('contact.send')}
         </button>
+        <p className="contact__legal">
+          {t('contact.privacyPre')} <Link to="/privacidad">{t('contact.privacyLink')}</Link>.
+        </p>
         {status === 'ok' && <p className="form-status form-status--ok">{t('contact.ok')}</p>}
         {status === 'error' && <p className="form-status form-status--error">{t('contact.error')}</p>}
       </form>
