@@ -1,49 +1,69 @@
 /* =========================================================
    Crisani Software — estilos
-   Tipografía: Archivo (la versión ancha para títulos)
-   Colores: los tres del logo + azul tinta y un gris frío
+   Basados en la guía de marca de Instagram:
+   azul noche, lavanda y amarillo como base; violeta, azul y celeste para detalles.
+   Tipografía: Plus Jakarta Sans (ExtraBold en títulos, Medium en textos).
    ========================================================= */
 
+/* Colores de la marca */
 :root,
 [data-theme='light'] {
-  --bg: #f3f5f9;
+  --noche: #131a39;
+  --lavanda: #dcd7fa;
+  --amarillo: #f7ce53;
+  --amarillo-hover: #f0c03a;
+  --violeta: #5741d7;
+  --azul: #3661e0;
+  --celeste: #52b2d1;
+
+  --bg: #f6f5fd;
   --surface: #ffffff;
-  --tint: #e6ebf3;
-  --ink: #0f1b2d;
-  --ink-2: #4a5a70;
-  --line: #d3dae5;
-  --blue: #2d67e6;
-  --blue-deep: #1f4fc0;
-  --turq: #13b7d4;
-  --violet: #5248e0;
+  --tint: #dcd7fa;
+  --ink: #131a39;
+  --ink-2: #4b5275;
+  --line: #dcd8f2;
+  --link: #5741d7;
+  --logo-c: #5741d7;
+  --hero-bg: #131a39;
+  --highlight: #5741d7;
   --ok: #1d8a5f;
-  --danger: #d23b4b;
-  --cta-bg: #0f1b2d;
+  --danger: #c93348;
+  --cta-bg: #131a39;
   --cta-ink: #ffffff;
-  --shadow-shot: 0 40px 80px -40px rgba(15, 27, 45, 0.45);
+  --shadow-shot: 0 40px 80px -40px rgba(19, 26, 57, 0.45);
+
+  /* nombres viejos que siguen usando algunos componentes */
+  --blue: var(--azul);
+  --blue-deep: #2a4cc0;
+  --turq: var(--celeste);
+  --violet: var(--violeta);
 
   /* nombres que usan el robot y el panel admin */
   --panel: var(--surface);
   --border: var(--line);
   --text: var(--ink);
   --text-2: var(--ink-2);
-  --accent: var(--blue);
-  --accent-2: var(--blue);
-  --grad: var(--blue);
-  --shadow: 0 10px 30px -15px rgba(15, 27, 45, 0.25);
+  --accent: var(--violeta);
+  --accent-2: var(--violeta);
+  --grad: var(--violeta);
+  --shadow: 0 10px 30px -15px rgba(19, 26, 57, 0.25);
   --glass: var(--surface);
   --green: var(--ok);
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --bg: #0f1b2d;
-  --surface: #16243a;
-  --tint: #132036;
-  --ink: #eef2f8;
-  --ink-2: #9db0c8;
-  --line: #26374f;
-  --cta-bg: #16243a;
+  --bg: #131a39;
+  --surface: #1c2550;
+  --tint: #19214a;
+  --ink: #f4f3fe;
+  --ink-2: #aeb3d3;
+  --line: #2c3566;
+  --link: #dcd7fa;
+  --logo-c: #f7ce53;
+  --hero-bg: #5741d7;
+  --highlight: #f7ce53;
+  --cta-bg: #1c2550;
   --shadow-shot: 0 40px 80px -40px rgba(0, 0, 0, 0.7);
   --shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
@@ -62,7 +82,8 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Archivo', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 500;
   font-size: 1.0625rem;
   line-height: 1.6;
   background: var(--bg);
@@ -113,7 +134,6 @@ p {
 
 /* ---------- Tipos de texto ---------- */
 .display {
-  font-stretch: 125%;
   font-weight: 800;
   letter-spacing: -0.015em;
 }
@@ -283,7 +303,6 @@ p {
   display: inline-flex;
   align-items: center;
   font-weight: 800;
-  font-stretch: 112%;
   letter-spacing: -0.02em;
 }
 
@@ -294,7 +313,6 @@ p {
 .logo__soft {
   margin-left: 0.35em;
   font-weight: 500;
-  font-stretch: 100%;
   color: var(--ink-2);
 }
 
@@ -431,8 +449,7 @@ p {
 }
 
 .hero__title {
-  font-size: clamp(2.3rem, 4.9vw, 4.5rem);
-  font-stretch: 125%;
+  font-size: clamp(2.8rem, 7vw, 6.4rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 0.98;
@@ -503,7 +520,6 @@ p {
 
 .block__title {
   font-size: clamp(1.9rem, 3.6vw, 2.9rem);
-  font-stretch: 118%;
   font-weight: 800;
   letter-spacing: -0.015em;
 }
@@ -521,7 +537,6 @@ p {
 
 .page-intro__title {
   font-size: clamp(2.6rem, 6vw, 4.6rem);
-  font-stretch: 125%;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
@@ -590,7 +605,6 @@ p {
 .stack__name {
   margin-top: 0.4rem;
   font-size: clamp(2rem, 4vw, 3.4rem);
-  font-stretch: 125%;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
@@ -689,7 +703,6 @@ p {
 
 .shot__empty span {
   font-size: clamp(1.6rem, 3vw, 2.4rem);
-  font-stretch: 125%;
   font-weight: 800;
 }
 
@@ -772,7 +785,6 @@ p {
 
 .svc__title {
   font-size: 1.55rem;
-  font-stretch: 118%;
   font-weight: 750;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -917,7 +929,6 @@ p {
 .step__num {
   display: block;
   font-size: 3.4rem;
-  font-stretch: 125%;
   font-weight: 800;
   line-height: 1;
   color: var(--blue);
@@ -926,7 +937,6 @@ p {
 .step__title {
   margin-top: 1.4rem;
   font-size: 1.7rem;
-  font-stretch: 118%;
   font-weight: 800;
 }
 
@@ -944,7 +954,6 @@ p {
 
 .scroll-text {
   font-size: clamp(1.6rem, 3.3vw, 2.7rem);
-  font-stretch: 112%;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -992,7 +1001,6 @@ p {
   left: 1.2rem;
   bottom: -0.15em;
   font-size: 7rem;
-  font-stretch: 125%;
   font-weight: 900;
   line-height: 1;
   color: rgba(255, 255, 255, 0.22);
@@ -1013,7 +1021,6 @@ p {
 
 .crew__name {
   font-size: 2rem;
-  font-stretch: 122%;
   font-weight: 800;
 }
 
@@ -1053,7 +1060,6 @@ p {
 
 .contact__handle {
   font-size: 1.3rem;
-  font-stretch: 112%;
   font-weight: 700;
 }
 
@@ -1068,7 +1074,6 @@ p {
 
 .contact__form-title {
   font-size: 1.4rem;
-  font-stretch: 112%;
   font-weight: 750;
 }
 
@@ -1143,7 +1148,6 @@ textarea {
 
 .post-item__title {
   font-size: 1.6rem;
-  font-stretch: 112%;
   font-weight: 750;
   margin-bottom: 0.5rem;
 }
@@ -1214,7 +1218,6 @@ textarea {
 
 .footer__cta-title {
   font-size: clamp(2rem, 4.5vw, 3.4rem);
-  font-stretch: 125%;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1;
@@ -1663,6 +1666,241 @@ textarea {
 }
 
 
+/* ---------- Marca (guía de Instagram) ---------- */
+.hero__title,
+.page-intro__title,
+.block__title,
+.stack__name,
+.step__title,
+.step__num,
+.crew__name,
+.crew__letters,
+.svc__title,
+.footer__cta-title,
+.scroll-text,
+.shot__empty span,
+.logo {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.logo-ring--mono {
+  color: var(--logo-c);
+}
+
+.tricolor span:nth-child(1) {
+  background: var(--celeste);
+}
+
+.tricolor span:nth-child(2) {
+  background: var(--azul);
+}
+
+.tricolor span:nth-child(3) {
+  background: var(--violeta);
+}
+
+[data-theme='dark'] .hero .tricolor span:nth-child(3) {
+  background: var(--lavanda);
+}
+
+/* Botón principal: amarillo, el color de los llamados a la acción */
+.btn--primary,
+.btn--blue,
+.btn--white {
+  background: var(--amarillo);
+  color: var(--noche);
+}
+
+.btn--primary:hover,
+.btn--blue:hover,
+.btn--white:hover {
+  background: var(--amarillo-hover);
+}
+
+.btn--fill.btn--primary::before,
+.btn--fill.btn--white::before {
+  background: var(--noche);
+}
+
+.btn--fill.btn--primary:hover,
+.btn--fill.btn--white:hover {
+  background: var(--amarillo);
+  color: var(--amarillo);
+}
+
+[data-theme='dark'] .btn--fill.btn--primary::before,
+[data-theme='dark'] .btn--fill.btn--white::before {
+  background: #fff;
+}
+
+[data-theme='dark'] .btn--fill.btn--primary:hover,
+[data-theme='dark'] .btn--fill.btn--white:hover {
+  color: var(--noche);
+}
+
+.btn--on-blue.btn--fill:hover {
+  color: var(--noche);
+}
+
+.btn--ink:hover {
+  background: var(--violeta);
+  color: #fff;
+}
+
+.text-link,
+[data-theme='dark'] .text-link {
+  color: var(--link);
+  text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
+}
+
+.text-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.navbar__link::after {
+  background: var(--link);
+}
+
+.hero__card {
+  background: var(--hero-bg);
+}
+
+/* Tarjetas de proyectos en damero: lavanda, noche, amarillo, violeta */
+.stack__card {
+  --c-bg: var(--lavanda);
+  --c-ink: var(--noche);
+  --c-soft: rgba(19, 26, 57, 0.72);
+  --c-line: rgba(19, 26, 57, 0.25);
+  background: var(--c-bg);
+  color: var(--c-ink);
+}
+
+.stack__card--noche {
+  --c-bg: var(--noche);
+  --c-ink: #fff;
+  --c-soft: rgba(255, 255, 255, 0.78);
+  --c-line: rgba(255, 255, 255, 0.3);
+}
+
+[data-theme='dark'] .stack__card--noche {
+  --c-bg: #222c5e;
+}
+
+.stack__card--amarillo {
+  --c-bg: var(--amarillo);
+}
+
+.stack__card--violeta {
+  --c-bg: var(--violeta);
+  --c-ink: #fff;
+  --c-soft: rgba(255, 255, 255, 0.8);
+  --c-line: rgba(255, 255, 255, 0.35);
+}
+
+.stack__type,
+.stack__desc {
+  color: var(--c-soft);
+}
+
+.stack__tags li {
+  border-color: var(--c-line);
+}
+
+.stack__card--lavanda .btn--white,
+.stack__card--amarillo .btn--white {
+  background: var(--noche);
+  color: #fff;
+}
+
+.stack__card--lavanda .btn--fill::before,
+.stack__card--amarillo .btn--fill::before {
+  background: var(--violeta);
+}
+
+.stack__card--lavanda .btn--fill:hover,
+.stack__card--amarillo .btn--fill:hover {
+  background: var(--noche);
+  color: #fff;
+}
+
+/* Servicios */
+.svc::before {
+  background: var(--noche);
+}
+
+[data-theme='dark'] .svc::before {
+  background: var(--violeta);
+}
+
+.svc__icon {
+  background: var(--violeta);
+}
+
+.svc:hover .svc__icon {
+  background: var(--amarillo);
+  color: var(--noche);
+}
+
+/* Pasos: lavanda, noche, amarillo, violeta */
+.step__num {
+  color: var(--violeta);
+}
+
+.steps--track .step:nth-child(1),
+.steps--vertical .step:nth-child(1) {
+  background: var(--lavanda);
+  color: var(--noche);
+}
+
+.steps--track .step:nth-child(2),
+.steps--vertical .step:nth-child(2) {
+  background: var(--noche);
+  color: #fff;
+}
+
+[data-theme='dark'] .steps--track .step:nth-child(2),
+[data-theme='dark'] .steps--vertical .step:nth-child(2) {
+  background: #222c5e;
+}
+
+.steps--track .step:nth-child(3),
+.steps--vertical .step:nth-child(3) {
+  background: var(--amarillo);
+  color: var(--noche);
+}
+
+.steps--track .step:nth-child(4),
+.steps--vertical .step:nth-child(4) {
+  background: var(--violeta);
+  color: #fff;
+}
+
+.steps--track .step__num,
+.steps--vertical .step__num {
+  color: inherit;
+}
+
+.hscroll__bar span {
+  background: var(--violeta);
+}
+
+[data-theme='dark'] .hscroll__bar span {
+  background: var(--amarillo);
+}
+
+/* Nosotros */
+.scroll-text__word--hl,
+[data-theme='dark'] .scroll-text__word--hl {
+  color: var(--highlight);
+}
+
+.work__type,
+[data-theme='dark'] .work__type,
+.post__author {
+  color: var(--link);
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1020px) {
   .navbar__links,
@@ -1770,7 +2008,7 @@ textarea {
   }
 
   .hero__title {
-    font-size: clamp(1.9rem, 8.4vw, 2.6rem);
+    font-size: clamp(2.4rem, 12vw, 3.4rem);
   }
 
   .hero__subtitle {
@@ -1815,7 +2053,6 @@ textarea {
   .mobile-menu .navbar__link {
     padding: 0.85rem 0;
     font-size: 1.35rem;
-    font-stretch: 115%;
     font-weight: 700;
     color: var(--ink);
     border-bottom: 1px solid var(--line);
