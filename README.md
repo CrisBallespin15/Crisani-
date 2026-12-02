@@ -17,7 +17,7 @@ Página web oficial de **Crisani Software**, empresa de desarrollo de Tucumán, 
 ```
 Crisani-/
 ├── frontend/                 ← la web (React + Vite)
-│   ├── public/               ← favicon y capturas de proyectos (proyectos/)
+│   ├── public/               ← favicon y capturas de proyectos (img/proyectos/)
 │   ├── src/
 │   │   ├── components/
 │   │   │   ├── layout/       ← Navbar, Footer, ProtectedRoute

@@ -1948,8 +1948,22 @@ textarea {
   }
 
   .stack__card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
+  }
+
+  .stack__info,
+  .stack__media {
+    min-width: 0;
+  }
+
+  /* En pantallas chicas la captura se recorta a 4:3 para que se vea más grande */
+  .stack__card .shot__img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .stack__card .shot__img img {
+    object-position: 50% 0;
   }
 
   .crew {
@@ -1987,6 +2001,11 @@ textarea {
 
   .navbar__brand .logo__soft {
     display: none;
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
   }
 
   .navbar__inner {
