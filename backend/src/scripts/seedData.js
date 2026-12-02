@@ -1,10 +1,12 @@
 // Contenido inicial de la web. Se carga en MongoDB con `npm run seed`.
 // Después se edita desde el panel de administración.
 
+// envKeys: nombres de variable de entorno donde se busca la contraseña, en orden.
+// El primero es el oficial; los demás son los que quedaron cargados en Vercel.
 export const admins = [
-  { name: 'Cristian', username: 'cristian', envKey: 'ADMIN_PASSWORD_CRISTIAN' },
-  { name: 'Said', username: 'said', envKey: 'ADMIN_PASSWORD_SAID' },
-  { name: 'Nico', username: 'nico', envKey: 'ADMIN_PASSWORD_NICO' },
+  { name: 'Cristian', username: 'cristian', envKeys: ['ADMIN_PASSWORD_CRISTIAN', 'PASSWORD_CRISTIAN'] },
+  { name: 'Said', username: 'said', envKeys: ['ADMIN_PASSWORD_SAID', 'PASSWORD_SAID'] },
+  { name: 'Nico', username: 'nico', envKeys: ['ADMIN_PASSWORD_NICO', 'PASSWORD_NICO', 'PASWORD_NICO'] },
 ];
 
 export const services = [
