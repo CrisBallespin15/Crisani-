@@ -86,16 +86,4 @@ export const projects = [
     demo: true,
     tags: ['Alertas de stock bajo', 'Entradas y salidas', 'Exporta a Excel'],
   },
-  {
-    title: 'TurnoTaller',
-    order: 4,
-    category: { es: 'Sistema a medida', en: 'Custom system' },
-    description: {
-      es: 'Sistema de turnos para talleres.',
-      en: 'Appointment booking system for workshops.',
-    },
-    image: '',
-    url: '',
-    tags: ['Turnos'],
-  },
 ];

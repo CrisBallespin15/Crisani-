@@ -12,6 +12,7 @@ const paths = {
   menu: 'M4 7h16 M4 12h16 M4 17h16',
   close: 'M6 6l12 12 M18 6L6 18',
   external: 'M14 4h6v6 M20 4l-9 9 M18 14v6H4V6h6',
+  send: 'M4 12l16-8-6 16-3-7z M11 13l9-9',
   school: 'M2 9l10-5l10 5l-10 5z M6 11v5c3 2 9 2 12 0v-5',
 };
 
