@@ -87,12 +87,12 @@ export const projects = [
     order: 2,
     category: { es: 'Sistema a medida', en: 'Custom system' },
     description: {
-      es: 'Inventario para un negocio chico: avisa qué productos están por debajo del mínimo, registra entradas y salidas, y exporta todo a Excel.',
-      en: 'Inventory for a small business: flags products below minimum stock, logs ins and outs, and exports everything to Excel.',
+      es: 'Stock y caja para una tienda de ropa: vendés desde un carrito con talles y colores, ves cuánto vendiste en el día y le pedís al proveedor por WhatsApp lo que falta.',
+      en: "Stock and checkout for a clothing store: sell from a cart with sizes and colors, see the day's sales at a glance and order what's missing from suppliers via WhatsApp.",
     },
     image: '/img/proyectos/control-stock.jpg',
     url: 'https://crisballespin15.github.io/control-stock/',
     demo: true,
-    tags: ['Alertas de stock bajo', 'Entradas y salidas', 'Exporta a Excel'],
+    tags: ['Caja con carrito', 'Talles y colores', 'Ventas del día'],
   },
 ];
