@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useScroll, useMotionValueEvent } from 'framer-
 import Magnetic from '../fx/Magnetic.jsx';
 
 import Logo from '../ui/Logo.jsx';
+import LangSwitch from './LangSwitch.jsx';
 import Icon from '../ui/Icon.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { useTheme } from '../../context/ThemeContext.jsx';
@@ -21,7 +22,7 @@ export const NAV_LINKS = [
 const linkClass = ({ isActive }) => `navbar__link ${isActive ? 'navbar__link--active' : ''}`;
 
 export default function Navbar() {
-  const { t, lang, toggleLang } = useLanguage();
+  const { t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const { token } = useAuth(); // si hay sesión iniciada, mostramos el acceso al panel
   const [scrolled, setScrolled] = useState(false);
@@ -66,9 +67,7 @@ export default function Navbar() {
               <span>Panel</span>
             </Link>
           )}
-          <button className="icon-btn" onClick={toggleLang} aria-label="Cambiar idioma">
-            <span className="lang-pill">{lang === 'es' ? 'EN' : 'ES'}</span>
-          </button>
+          <LangSwitch />
           <button
             className="icon-btn"
             onClick={toggleTheme}
