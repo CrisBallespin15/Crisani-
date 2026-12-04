@@ -90,8 +90,8 @@ const en = {
     hello: 'Hi! How can I help? You can tap one of the questions below.',
     thanks: "You're welcome! If you have another question, just ask.",
     fallback:
-      "I don't know that one yet 😅 Message Cristian, Said and Nico directly and they'll answer you.",
-    fallbackAction: 'Send a direct message',
+      "I don't know that one yet 😅 Message us on Instagram at @crisani.software and we'll answer you there.",
+    fallbackAction: 'Message us on Instagram',
     placeholder: 'Type your question…',
     send: 'Send',
     typing: 'The robot is typing',

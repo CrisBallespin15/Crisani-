@@ -92,8 +92,8 @@ const es = {
     hello: '¡Hola! ¿En qué te puedo ayudar? Podés tocar una de las preguntas de abajo.',
     thanks: '¡De nada! Si te queda otra duda, preguntame.',
     fallback:
-      'Esa no la sé todavía 😅 Escribile directo a Cristian, Said y Nico por mensaje y te responden ellos.',
-    fallbackAction: 'Escribir por mensaje directo',
+      'Esa no la sé todavía 😅 Escribinos por Instagram a @crisani.software y te respondemos ahí.',
+    fallbackAction: 'Escribir por Instagram',
     placeholder: 'Escribí tu pregunta…',
     send: 'Enviar',
     typing: 'El robot está escribiendo',
