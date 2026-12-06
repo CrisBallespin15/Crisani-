@@ -1,16 +1,13 @@
 import { useEffect } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { scrollToTop } from '../fx/SmoothScroll.jsx';
 
 // Transición suave entre páginas: la nueva aparece con un fundido y sube apenas
 export default function Page({ children, className = '' }) {
-  const reduce = useReducedMotion();
-
   // Al entrar a una página nueva, empieza desde arriba
   useEffect(() => {
-    window.scrollTo(0, 0);
+    scrollToTop({ immediate: true });
   }, []);
-
-  if (reduce) return <div className={`page ${className}`}>{children}</div>;
 
   return (
     <motion.div

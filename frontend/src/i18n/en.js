@@ -15,9 +15,10 @@ const en = {
     ctaPrimary: 'Send us a direct message',
     ctaSecondary: 'See projects',
     robotHello: 'Hi! Tap me if you have any questions 👋',
+    badge: 'Custom software for your business',
   },
   home: {
-    workTitle: 'Recent projects',
+    workTitle: 'Projects',
     workMore: 'See all projects',
     servicesTitle: 'What we do',
     servicesText: 'Getting found on Google, selling online or knowing what you are short of without counting by hand: we solve it with custom software.',

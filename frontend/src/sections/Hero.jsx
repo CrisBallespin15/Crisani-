@@ -45,7 +45,10 @@ export default function Hero() {
         <div className="container hero__grid">
           <motion.div className="hero__text" style={{ y: textY }}>
             <motion.div {...after(0)}>
-              <Tricolor className="hero__tricolor" />
+              <span className="hero__badge">
+                <Tricolor className="hero__tricolor" />
+                <span className="hero__badge-text">{t('hero.badge')}</span>
+              </span>
             </motion.div>
 
             <h1 className="hero__title">

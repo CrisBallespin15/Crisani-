@@ -138,7 +138,7 @@ export default function RobotChat() {
               </button>
             </header>
 
-            <div className="chat__list" ref={listRef} aria-live="polite">
+            <div className="chat__list" ref={listRef} aria-live="polite" data-lenis-prevent>
               {messages.map((m) => (
                 <motion.div
                   key={m.id}

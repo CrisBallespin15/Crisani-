@@ -3,14 +3,79 @@ import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useMediaQuery } from '../hooks/useMediaQuery.js';
 
+const EASE = [0.22, 1, 0.36, 1];
+
+// Entrada de cada paso: la tarjeta sube y se endereza; número, título y texto entran en cascada.
+// Se anima siempre, también con "reducir movimiento" (movimientos cortos y suaves).
+const cardVariants = (i) => ({
+  hidden: { opacity: 0, y: 70, scale: 0.94, rotate: i % 2 === 0 ? -2 : 2 },
+  show: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    rotate: 0,
+    transition: { duration: 0.8, ease: EASE, delay: i * 0.05, staggerChildren: 0.12, delayChildren: 0.2 + i * 0.05 },
+  },
+});
+const numVariants = {
+  hidden: { opacity: 0, scale: 0.4, rotate: -12 },
+  show: { opacity: 0.9, scale: 1, rotate: 0, transition: { duration: 0.7, ease: EASE } },
+};
+const textVariants = {
+  hidden: { opacity: 0, y: 22 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+};
+
+function StepContent({ step, i, animated }) {
+  const Num = animated ? motion.span : 'span';
+  const Title = animated ? motion.h3 : 'h3';
+  const Text = animated ? motion.p : 'p';
+  return (
+    <>
+      <Num className="step__num" {...(animated ? { variants: numVariants } : {})}>
+        {i + 1}
+      </Num>
+      <Title className="step__title" {...(animated ? { variants: textVariants } : {})}>
+        {step.title}
+      </Title>
+      <Text className="step__text" {...(animated ? { variants: textVariants } : {})}>
+        {step.text}
+      </Text>
+    </>
+  );
+}
+
+// Lista vertical: cada paso aparece cuando entra en pantalla
 function StepItems({ steps }) {
   return steps.map((step, i) => (
-    <li key={step.title} className="step">
-      <span className="step__num">{i + 1}</span>
+    <motion.li
+      key={step.title}
+      className="step"
+      variants={cardVariants(i)}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.35 }}
+    >
+      <StepContent step={step} i={i} animated />
+    </motion.li>
+  ));
+}
+
+// Pista horizontal: el paso más cercano al centro se destaca mientras se desliza
+function TrackStep({ step, i, total, progress }) {
+  const focus = useTransform(progress, (p) => Math.max(0, 1 - Math.abs(p * (total - 1) - i)));
+  const scale = useTransform(focus, [0, 1], [0.93, 1]);
+  const opacity = useTransform(focus, [0, 1], [0.6, 1]);
+  const numScale = useTransform(focus, [0, 1], [0.9, 1.08]);
+  return (
+    <motion.li className="step" style={{ scale, opacity }}>
+      <motion.span className="step__num" style={{ scale: numScale, transformOrigin: 'left center' }}>
+        {i + 1}
+      </motion.span>
       <h3 className="step__title">{step.title}</h3>
       <p className="step__text">{step.text}</p>
-    </li>
-  ));
+    </motion.li>
+  );
 }
 
 // La sección queda fija y los pasos se deslizan de costado mientras bajás
@@ -38,7 +103,9 @@ function HorizontalSteps({ steps }) {
     <section className="hscroll" ref={sectionRef} style={{ height: `calc(100vh + ${distance}px)` }}>
       <div className="hscroll__sticky">
         <motion.ol className="steps steps--track" ref={trackRef} style={{ x }}>
-          <StepItems steps={steps} />
+          {steps.map((step, i) => (
+            <TrackStep key={step.title} step={step} i={i} total={steps.length} progress={scrollYProgress} />
+          ))}
         </motion.ol>
         <div className="hscroll__bar container">
           <motion.span style={{ width: bar }} />

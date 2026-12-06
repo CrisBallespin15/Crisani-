@@ -655,6 +655,7 @@ p {
 }
 
 .stack__card {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   align-items: center;
@@ -665,7 +666,26 @@ p {
   overflow: hidden;
   color: #fff;
   transform-origin: 50% 0;
-  box-shadow: 0 -20px 60px -30px rgba(15, 27, 45, 0.5);
+  box-shadow: 0 -10px 30px -20px rgba(15, 27, 45, 0.45);
+}
+
+/* Capa que oscurece la tarjeta tapada (no bloquea los clics) */
+.stack__shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 1021px) {
+  .stack__card {
+    will-change: transform;
+  }
+
+  .stack__shade {
+    will-change: opacity;
+  }
 }
 
 .stack__card--blue {
@@ -725,14 +745,13 @@ p {
 
 .stack__media {
   align-self: center;
-  transform-origin: 50% 50%;
 }
 
 .shot {
   overflow: hidden;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.45);
 }
 
 .shot__bar {

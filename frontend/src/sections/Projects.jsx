@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import Icon from '../components/ui/Icon.jsx';
 import Magnetic from '../components/fx/Magnetic.jsx';
+import Tilt from '../components/fx/Tilt.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useContent } from '../hooks/useContent.js';
 import { useMediaQuery } from '../hooks/useMediaQuery.js';
@@ -45,16 +46,26 @@ function Shot({ project, soon }) {
   );
 }
 
-// Una tarjeta: queda "pegada" arriba y se achica cuando la siguiente se le apila encima
+// Una tarjeta: queda "pegada" arriba, y se achica y oscurece cuando la siguiente se le apila encima
 function StackCard({ project, index, total, progress, still }) {
   const { t, l } = useLanguage();
   const reduce = useReducedMotion() || still;
-  const targetScale = 1 - (total - 1 - index) * 0.05;
+  const targetScale = 1 - (total - 1 - index) * 0.04;
   const scale = useTransform(progress, [index / total, 1], [1, reduce ? 1 : targetScale]);
-  const imgScale = useTransform(progress, [index / total, (index + 1) / total], [1.12, 1]);
+  // La última nunca queda tapada, así que no se oscurece
+  const isLast = index === total - 1;
+  const steps = Math.max(total - 1, 1);
+  const shade = useTransform(progress, [index / steps, (index + 1) / steps], [0, isLast ? 0 : 0.35]);
 
   return (
-    <div className="stack__slot" style={still ? undefined : { top: `calc(90px + ${index * 22}px)` }}>
+    <motion.div
+      className="stack__slot"
+      style={still ? undefined : { top: `calc(90px + ${index * 22}px)` }}
+      initial={{ opacity: 0, y: 60 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.8, delay: (index % 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
+    >
       <motion.article className={`stack__card stack__card--${THEMES[index % THEMES.length]}`} style={{ scale }}>
         <div className="stack__info">
           <p className="stack__type">{l(project.category)}</p>
@@ -76,11 +87,14 @@ function StackCard({ project, index, total, progress, still }) {
             </Magnetic>
           )}
         </div>
-        <motion.div className="stack__media" style={{ scale: reduce ? 1 : imgScale }}>
-          <Shot project={project} soon={t('projects.soon')} />
-        </motion.div>
+        <div className="stack__media">
+          <Tilt>
+            <Shot project={project} soon={t('projects.soon')} />
+          </Tilt>
+        </div>
+        {!reduce && <motion.div className="stack__shade" style={{ opacity: shade }} aria-hidden="true" />}
       </motion.article>
-    </div>
+    </motion.div>
   );
 }
 

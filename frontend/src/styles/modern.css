@@ -1,0 +1,1386 @@
+/* =========================================================
+   Crisani Software — rediseño visual (solo estilos)
+   Se carga DESPUÉS de global.css y únicamente pisa la apariencia:
+   pastillas, vidrio, brillos suaves y tarjetas más redondeadas.
+   Los colores son los de la marca (noche, violeta, lavanda, amarillo, azul, celeste).
+   Para volver al diseño anterior: borrar la línea que importa este archivo en main.jsx.
+   ========================================================= */
+
+/* ---------- Variables del estilo ---------- */
+:root,
+[data-theme='light'] {
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-bd: rgba(87, 65, 215, 0.14);
+  --glass-shadow: 0 24px 60px -32px rgba(87, 65, 215, 0.35);
+  --glow-a: rgba(87, 65, 215, 0.12);
+  --glow-b: rgba(82, 178, 209, 0.13);
+  --glow-c: rgba(247, 206, 83, 0.12);
+  --vignette: linear-gradient(transparent, transparent);
+  /* Borde de luz degradado (se dibuja con una máscara, ver "Borde de luz") */
+  --rim: linear-gradient(145deg, rgba(87, 65, 215, 0.3), rgba(87, 65, 215, 0.06) 42%, rgba(82, 178, 209, 0.42));
+  --svc-bg: #ffffff;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='dark'] {
+  --glass-bg: rgba(28, 37, 80, 0.62);
+  --glass-bd: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.7);
+  --glow-a: rgba(87, 65, 215, 0.4);
+  --glow-b: rgba(82, 178, 209, 0.22);
+  --glow-c: rgba(247, 206, 83, 0.09);
+  /* Oscurece hacia los bordes para que los brillos de color "salten" */
+  --vignette: radial-gradient(120% 95% at 50% 38%, transparent 42%, rgba(4, 7, 22, 0.6) 100%);
+  --rim: linear-gradient(145deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.04) 42%, rgba(87, 65, 215, 0.65));
+  --svc-bg: rgba(28, 37, 80, 0.72);
+}
+
+/* ---------- Base ---------- */
+h1,
+h2,
+h3,
+.page-intro__text,
+.block__text {
+  text-wrap: balance;
+}
+
+/* Brillos de color muy suaves detrás de toda la página (fijos, no se repintan al scrollear) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    var(--vignette),
+    radial-gradient(50% 42% at 88% 0%, var(--glow-a), transparent 70%),
+    radial-gradient(46% 42% at 0% 55%, var(--glow-b), transparent 70%),
+    radial-gradient(40% 36% at 100% 100%, var(--glow-c), transparent 70%);
+}
+
+/* ---------- Botones: pastillas ---------- */
+.btn {
+  border-radius: 999px;
+  padding: 0.85rem 1.6rem;
+  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--ease-out),
+    box-shadow 0.3s;
+}
+
+.btn--sm {
+  padding: 0.55rem 1.1rem;
+}
+
+.btn--primary,
+.btn--white {
+  box-shadow: 0 10px 28px -12px rgba(247, 206, 83, 0.75);
+}
+
+.stack__card--lavanda .btn--white,
+.stack__card--amarillo .btn--white {
+  box-shadow: 0 10px 28px -12px rgba(19, 26, 57, 0.6);
+}
+
+.btn--on-blue {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.btn--ghost,
+.btn--ink {
+  border-radius: 999px;
+}
+
+.icon-btn {
+  border-radius: 50%;
+  background: var(--glass-bg);
+  border-color: var(--glass-bd);
+}
+
+.lang__btn {
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border-color: var(--glass-bd);
+}
+
+.lang__menu {
+  border-radius: 20px;
+  background: var(--surface);
+  border-color: var(--glass-bd);
+  box-shadow: var(--glass-shadow);
+}
+
+.lang__opt {
+  border-radius: 14px;
+}
+
+/* ---------- Navbar: barra flotante de vidrio ---------- */
+.navbar {
+  padding-top: 8px;
+  background: transparent;
+  border-bottom: 0;
+}
+
+.navbar__inner {
+  height: 64px;
+  padding: 0 0.8rem 0 1.4rem;
+  border: 1px solid var(--glass-bd);
+  border-radius: 999px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: var(--glass-shadow);
+  transition: box-shadow 0.3s;
+}
+
+.navbar__links {
+  gap: 0.2rem;
+}
+
+.navbar__links .navbar__link {
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  transition: color 0.2s, background 0.25s;
+}
+
+.navbar__links .navbar__link::after {
+  display: none;
+}
+
+.navbar__links .navbar__link:hover {
+  background: color-mix(in srgb, var(--violeta) 8%, transparent);
+}
+
+.navbar__links .navbar__link--active {
+  background: color-mix(in srgb, var(--violeta) 14%, transparent);
+}
+
+[data-theme='dark'] .navbar__links .navbar__link:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='dark'] .navbar__links .navbar__link--active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.panel-pill {
+  border-radius: 999px;
+}
+
+.mobile-menu {
+  margin: 8px 1.5rem 0;
+  padding: 0.5rem 1.4rem 1.4rem;
+  border: 1px solid var(--glass-bd);
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: var(--glass-shadow);
+}
+
+/* ---------- Inicio (hero) ---------- */
+.hero {
+  padding: 0 clamp(0.5rem, 1.5vw, 1.25rem) 2rem;
+}
+
+/* El bloque queda siempre como tarjeta redondeada (el JS solo lo achica al scrollear) */
+.hero__card {
+  border-radius: 36px !important;
+}
+
+/* Modo oscuro: sin marco, así la mancha y los brillos se extienden por toda la portada */
+[data-theme='dark'] .hero__card {
+  background: transparent;
+  border-radius: 0 !important;
+}
+
+/* Grilla de puntos tenue, más visible hacia el robot */
+.hero__card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.4px);
+  background-size: 30px 30px;
+  -webkit-mask-image: radial-gradient(60% 75% at 75% 45%, #000, transparent 75%);
+  mask-image: radial-gradient(60% 75% at 75% 45%, #000, transparent 75%);
+}
+
+/* Etiqueta en forma de pastilla: las tres piezas del logo + una frase corta */
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1.1rem 0.5rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.hero__badge .hero__tricolor {
+  margin: 0;
+}
+
+.hero__tricolor.tricolor span {
+  height: 5px;
+  width: 18px;
+}
+
+.hero__badge-text {
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Título más grande y apretado */
+.hero__title {
+  font-size: clamp(3rem, 6.6vw, 6.6rem);
+  line-height: 0.93;
+  letter-spacing: -0.045em;
+}
+
+/* Última línea del título con degradé de marca */
+.hero__title .hero__mask:last-child .hero__line {
+  background: linear-gradient(95deg, var(--celeste) 0%, #8fb0ff 32%, var(--lavanda) 62%, var(--amarillo) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero__subtitle {
+  font-size: 1.2rem;
+}
+
+/* Mancha gigante detrás del robot (el robot es el "objeto" protagonista) */
+.hero__robot {
+  --blob: clamp(380px, 50vw, 800px);
+  position: relative;
+}
+
+/* Capa 1: halo difuso de color, grande */
+.hero__robot::before,
+/* Capa 2: cuerpo más nítido, con brillo y trama de puntos */
+.hero__robot::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero__robot::before {
+  width: var(--blob);
+  height: var(--blob);
+  translate: -50% -50%;
+  border-radius: 62% 38% 54% 46% / 48% 56% 44% 52%;
+  background: conic-gradient(
+    from 210deg,
+    var(--celeste),
+    var(--azul),
+    var(--violeta),
+    var(--lavanda),
+    var(--amarillo),
+    var(--celeste)
+  );
+  filter: blur(42px);
+  opacity: 0.8;
+  animation: blob-spin 38s linear infinite;
+}
+
+.hero__robot::after {
+  width: calc(var(--blob) * 0.68);
+  height: calc(var(--blob) * 0.68);
+  translate: -48% -52%;
+  border-radius: 46% 54% 38% 62% / 58% 44% 56% 42%;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.6), transparent 34%),
+    radial-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 1.6px) 0 0 / 13px 13px,
+    conic-gradient(from 40deg, var(--violeta), var(--azul), var(--celeste), var(--lavanda), var(--violeta));
+  box-shadow:
+    inset 0 0 70px rgba(255, 255, 255, 0.28),
+    0 0 90px rgba(87, 65, 215, 0.55);
+  opacity: 0.88;
+  animation: blob-spin 52s linear infinite reverse;
+}
+
+.hero__robot > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* El texto queda siempre por encima de la mancha */
+.hero__text {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes blob-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Robot más grande, con luz de contorno celeste */
+@media (min-width: 1021px) {
+  .hero__robot-btn {
+    transform: scale(1.18);
+    transform-origin: 50% 60%;
+  }
+}
+
+.hero .robot__svg {
+  filter: drop-shadow(0 0 26px rgba(82, 178, 209, 0.45)) drop-shadow(0 28px 28px rgba(8, 12, 40, 0.4));
+}
+
+/* El globo del robot es la "tarjeta flotante" sobre la mancha */
+@media (min-width: 1021px) {
+  .hero .robot__bubble {
+    top: auto;
+    right: -46%;
+    bottom: 16%;
+    width: max-content;
+    max-width: 210px;
+    padding: 0.95rem 1.3rem;
+    border-radius: 22px 22px 22px 6px;
+    font-size: 1rem;
+    line-height: 1.35;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.7) inset,
+      0 36px 70px -24px rgba(8, 12, 40, 0.75),
+      0 0 60px -10px rgba(87, 65, 215, 0.5);
+  }
+}
+
+/* ---------- Bloques ---------- */
+.block--tint {
+  margin: 0 clamp(0.5rem, 1.5vw, 1.25rem);
+  border-radius: 48px;
+  background:
+    radial-gradient(55% 60% at 100% 0%, color-mix(in srgb, var(--violeta) 16%, transparent), transparent 70%),
+    var(--tint);
+}
+
+.block__title {
+  font-size: clamp(2.2rem, 4.6vw, 3.7rem);
+  letter-spacing: -0.04em;
+}
+
+@media (min-width: 1021px) {
+  .block {
+    padding: 7.5rem 0;
+  }
+
+  .block--flush {
+    padding-top: 0;
+  }
+}
+
+.page-intro__title {
+  font-size: clamp(2.8rem, 6.5vw, 5rem);
+}
+
+/* ---------- Proyectos (tarjetas apiladas) ---------- */
+.stack {
+  counter-reset: proyecto;
+}
+
+.stack__slot {
+  counter-increment: proyecto;
+}
+
+@media (min-width: 1021px) {
+  .stack__slot {
+    margin-bottom: 11vh;
+  }
+
+  .stack__slot:last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* Número de proyecto delante de la categoría: 01 · Página web */
+.stack__type::before {
+  content: counter(proyecto, decimal-leading-zero) '  ·  ';
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+.stack__card {
+  --glow: rgba(255, 255, 255, 0.4);
+  border-radius: 40px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 28px 60px -34px rgba(19, 26, 57, 0.55);
+  /* Pensado para que el apilado se mueva sin tirones */
+  contain: paint;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.stack__card--lavanda {
+  --glow: rgba(87, 65, 215, 0.3);
+}
+
+.stack__card--noche {
+  --glow: rgba(82, 178, 209, 0.38);
+}
+
+.stack__card--amarillo {
+  --glow: rgba(255, 255, 255, 0.55);
+}
+
+.stack__card--violeta {
+  --glow: rgba(220, 215, 250, 0.4);
+}
+
+/* Brillo de color en la esquina de cada tarjeta */
+.stack__card::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: -35%;
+  right: -12%;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, var(--glow), transparent 68%);
+}
+
+.stack__info,
+.stack__media {
+  position: relative;
+  z-index: 1;
+}
+
+/* Resplandor del color de la tarjeta detrás de la captura */
+.stack__media::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -14% -10%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, var(--glow), transparent 78%);
+}
+
+/* La capa que oscurece la tarjeta tapada tiene que quedar por encima del contenido */
+.stack__shade {
+  z-index: 2;
+}
+
+.stack__name {
+  font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+}
+
+.stack__tags li {
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c-ink) 9%, transparent);
+  font-weight: 600;
+}
+
+/* Captura dentro de una ventana de navegador flotante */
+.shot {
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.28),
+    0 36px 60px -30px rgba(0, 0, 0, 0.6);
+  transition: transform 0.7s var(--ease-out), box-shadow 0.7s var(--ease-out);
+}
+
+.shot__bar {
+  height: 38px;
+  background: #eef0f8;
+}
+
+.shot__dots i:nth-child(1) {
+  background: var(--celeste);
+}
+
+.shot__dots i:nth-child(2) {
+  background: var(--amarillo);
+}
+
+.shot__dots i:nth-child(3) {
+  background: var(--lavanda);
+}
+
+.shot__url {
+  border-radius: 999px;
+  padding: 0.15rem 0.9rem;
+}
+
+.shot__img img {
+  transition: transform 1.2s var(--ease-out);
+}
+
+.stack__card:hover .shot__img img {
+  transform: scale(1.04);
+}
+
+@media (min-width: 1021px) {
+  /* Leve inclinación que se endereza al acercarse */
+  .stack__card .shot {
+    transform: perspective(1400px) rotateY(-5deg) rotateX(1.5deg);
+  }
+
+  .stack__card:hover .shot {
+    transform: perspective(1400px) rotateY(0deg) rotateX(0deg) translateY(-6px);
+  }
+}
+
+/* ---------- Servicios: grilla tipo bento ---------- */
+.svc-list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.svc {
+  grid-column: span 2;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0.5rem;
+  min-height: 15rem;
+  padding: 1.7rem 1.7rem 5rem;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 32px;
+  background: var(--svc-bg);
+  box-shadow: var(--glass-shadow);
+  transition:
+    color 0.35s ease,
+    translate 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out);
+}
+
+.svc:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+.svc:last-child {
+  border-bottom: 1px solid transparent;
+}
+
+/* Cada tarjeta tiene su figura de color (colores de la marca) */
+.svc {
+  --b1: var(--violeta);
+  --b2: var(--lavanda);
+}
+
+.svc:nth-child(2) {
+  --b1: var(--amarillo);
+  --b2: #fff1b8;
+}
+
+.svc:nth-child(3) {
+  --b1: var(--azul);
+  --b2: var(--celeste);
+}
+
+.svc:nth-child(4) {
+  --b1: var(--celeste);
+  --b2: var(--lavanda);
+}
+
+.svc:nth-child(5) {
+  --b1: var(--violeta);
+  --b2: var(--azul);
+}
+
+.svc:first-child .svc__title {
+  font-size: 1.9rem;
+}
+
+.svc__icon {
+  grid-row: auto;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 0.9rem;
+  border-radius: 18px;
+}
+
+.svc__title {
+  font-size: 1.4rem;
+}
+
+/* Figura redonda con brillo en la esquina (como las de las tarjetas de la imagen).
+   Al pasar el mouse crece y gira un poco; el texto no cambia de color. */
+.svc::before,
+[data-theme='dark'] .svc::before {
+  inset: auto -26px -30px auto;
+  width: 128px;
+  height: 112px;
+  border-radius: 58% 42% 55% 45% / 48% 57% 43% 52%;
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 34%),
+    radial-gradient(circle at 70% 78%, var(--b2), var(--b1) 72%);
+  box-shadow:
+    inset -10px -14px 26px rgba(19, 26, 57, 0.22),
+    inset 8px 10px 18px rgba(255, 255, 255, 0.35),
+    0 18px 34px -14px var(--b1);
+  transform: rotate(-10deg);
+  transform-origin: 65% 70%;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.svc:hover::before {
+  transform: rotate(10deg) scale(1.22) translate(-6px, -8px);
+}
+
+.svc:hover {
+  color: var(--ink);
+  translate: 0 -6px;
+  box-shadow: 0 34px 60px -30px rgba(87, 65, 215, 0.6);
+}
+
+.svc:hover .svc__desc {
+  color: var(--ink-2);
+}
+
+/* Dentro de "Inicio" la lista comparte la fila con el texto: 2 columnas */
+.split .svc-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.split .svc,
+.split .svc:nth-child(n + 4) {
+  grid-column: auto;
+}
+
+.split .svc:first-child {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Borde de luz ----------
+   Línea fina con degradé que sigue las esquinas redondeadas (se dibuja con una máscara). */
+.svc::after,
+.crew__card::after,
+.contact__form::after,
+.footer__cta::after,
+.stack__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--rim);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* Sobre tarjetas de color el borde de luz es blanco */
+.stack__card::after,
+.footer__cta::after {
+  --rim: linear-gradient(145deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.05) 42%, rgba(255, 255, 255, 0.28));
+}
+
+.crew__card,
+.contact__form {
+  position: relative;
+}
+
+.crew__card,
+.contact__form,
+.footer__cta {
+  border-color: transparent;
+}
+
+/* ---------- Cómo trabajamos ---------- */
+.steps--track .step,
+.steps--vertical .step {
+  position: relative;
+  overflow: hidden;
+  border-radius: 36px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 30px 60px -36px rgba(19, 26, 57, 0.5);
+}
+
+.steps--track .step::after,
+.steps--vertical .step::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  right: -20%;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.28), transparent 68%);
+}
+
+.steps--track .step > *,
+.steps--vertical .step > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hscroll__bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--glass-bd);
+}
+
+.hscroll__bar span {
+  border-radius: inherit;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--violeta) 70%, transparent);
+}
+
+[data-theme='dark'] .hscroll__bar span {
+  box-shadow: 0 0 18px color-mix(in srgb, var(--amarillo) 60%, transparent);
+}
+
+/* ---------- Nosotros ---------- */
+.crew__card {
+  border-radius: 36px;
+  box-shadow: var(--glass-shadow);
+}
+
+/* ---------- Contacto ---------- */
+.contact__form {
+  padding: clamp(1.6rem, 3vw, 2.6rem);
+  border-radius: 36px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--glass-shadow);
+}
+
+.contact__form input,
+.contact__form textarea,
+.contact__form select {
+  padding: 0.9rem 1.1rem;
+  border-radius: 16px;
+  border-color: var(--glass-bd);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  transition: border-color 0.2s, box-shadow 0.25s;
+}
+
+.contact__form input:focus,
+.contact__form textarea:focus,
+.contact__form select:focus {
+  border-color: var(--violeta);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--violeta) 22%, transparent);
+}
+
+[data-theme='dark'] .contact__form input:focus,
+[data-theme='dark'] .contact__form textarea:focus,
+[data-theme='dark'] .contact__form select:focus {
+  border-color: var(--celeste);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--celeste) 25%, transparent);
+}
+
+.post-item {
+  border-color: var(--glass-bd);
+}
+
+/* ---------- Footer ---------- */
+.footer__cta {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2rem, 5vw, 3.6rem);
+  border: 1px solid transparent;
+  border-radius: 44px;
+  color: var(--cta-ink);
+  background:
+    radial-gradient(55% 130% at 95% 0%, rgba(82, 178, 209, 0.3), transparent 62%),
+    radial-gradient(55% 130% at 0% 100%, rgba(87, 65, 215, 0.4), transparent 62%),
+    var(--cta-bg);
+  box-shadow: var(--glass-shadow);
+}
+
+.footer__cta > * {
+  position: relative;
+}
+
+.footer__cta-text {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.footer__bottom {
+  border-color: var(--glass-bd);
+}
+
+.footer__top {
+  background: var(--glass-bg);
+  border-color: var(--glass-bd);
+}
+
+/* ---------- Chat del robot ---------- */
+.chat {
+  border-radius: 30px;
+  border-color: var(--glass-bd);
+}
+
+.chat-launcher {
+  box-shadow: 0 16px 36px -12px rgba(87, 65, 215, 0.6);
+}
+
+/* ---------- Celular y tablet ---------- */
+@media (max-width: 1020px) {
+  /* La mancha se reduce y queda detrás del robot */
+  .hero__robot {
+    --blob: clamp(300px, 86vw, 520px);
+  }
+
+  .hero__robot::before,
+  .hero__robot::after {
+    left: 30%;
+  }
+
+  .svc-list,
+  .split .svc-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .svc,
+  .svc:nth-child(n + 4) {
+    grid-column: auto;
+  }
+
+  .svc:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .stack__card {
+    border-radius: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar__inner {
+    padding: 0 0.6rem 0 1.1rem;
+  }
+
+  .mobile-menu {
+    margin: 8px 1rem 0;
+  }
+
+  .hero__card {
+    border-radius: 26px !important;
+  }
+
+  .block--tint {
+    border-radius: 32px;
+  }
+
+  .svc-list,
+  .split .svc-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .svc {
+    min-height: 0;
+  }
+
+  .stack__card,
+  .steps--vertical .step {
+    border-radius: 28px;
+  }
+
+  .footer__cta {
+    padding: 1.8rem;
+    border-radius: 32px;
+  }
+
+  .contact__form {
+    border-radius: 28px;
+  }
+}
+
+/* ---------- Menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero__robot::before,
+  .hero__robot::after {
+    animation: none;
+  }
+
+  .svc:hover::before {
+    transform: rotate(-10deg);
+  }
+
+  .stack__card .shot,
+  .stack__card:hover .shot {
+    transform: none;
+  }
+
+  .stack__card:hover .shot__img img {
+    transform: none;
+  }
+
+  .svc:hover {
+    translate: none;
+  }
+}
+
+/* =========================================================
+   Fase 4 — referencia "web design 2"
+   Marco redondeado sobre fondo degradé, interior índigo con estrellas,
+   colina bajo el robot, proyectos en galería y footer como hoja clara.
+   ========================================================= */
+
+/* ---------- Fondo del interior ---------- */
+:root,
+[data-theme='light'] {
+  --frame-bg:
+    radial-gradient(70% 900px at 100% 0%, color-mix(in srgb, var(--violeta) 14%, transparent), transparent 70%),
+    radial-gradient(60% 900px at 0% 1500px, color-mix(in srgb, var(--celeste) 16%, transparent), transparent 70%),
+    radial-gradient(60% 900px at 100% 3000px, color-mix(in srgb, var(--violeta) 12%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--bg), color-mix(in srgb, var(--lavanda) 40%, var(--bg)));
+}
+
+[data-theme='dark'] {
+  --frame-bg:
+    radial-gradient(70% 900px at 100% 0%, color-mix(in srgb, var(--violeta) 38%, transparent), transparent 70%),
+    radial-gradient(60% 900px at 0% 1500px, color-mix(in srgb, var(--celeste) 20%, transparent), transparent 70%),
+    radial-gradient(60% 900px at 100% 3000px, color-mix(in srgb, var(--violeta) 34%, transparent), transparent 70%),
+    linear-gradient(
+      180deg,
+      var(--noche) 0%,
+      color-mix(in srgb, var(--violeta) 26%, var(--noche)) 55%,
+      color-mix(in srgb, var(--violeta) 38%, var(--noche)) 100%
+    );
+}
+
+/* ---------- Marco: la página como una tarjeta sobre un degradé (solo pantallas anchas) ---------- */
+@media (min-width: 1100px) {
+  html {
+    background: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--violeta) 70%, var(--lavanda)) 0%,
+      var(--lavanda) 65%,
+      color-mix(in srgb, var(--violeta) 30%, var(--lavanda)) 100%
+    );
+    background-attachment: fixed;
+  }
+
+  body {
+    background: transparent;
+  }
+
+  body::before {
+    display: none;
+  }
+
+  #root {
+    position: relative;
+    isolation: isolate;
+    max-width: none;
+    margin: 0;
+    border-radius: 0;
+    overflow: clip;
+    background: var(--frame-bg);
+  }
+
+  /* El panel de administración queda sin marco */
+  #root:has(.admin),
+  #root:has(.admin-login) {
+    max-width: none;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--bg);
+  }
+
+  .hero__grid {
+    min-height: calc(100vh - 130px);
+  }
+}
+
+/* ---------- Estrellas y colina en la portada ---------- */
+/* En oscuro la mancha puede sobrar un poco del bloque sin cortarse en seco */
+[data-theme='dark'] .hero__card {
+  overflow: visible;
+}
+
+[data-theme='dark'] .hero__card::after {
+  display: none;
+}
+
+[data-theme='dark'] .hero::before,
+[data-theme='dark'] .hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Estrellas chicas fijas */
+[data-theme='dark'] .hero::before {
+  background-image:
+    radial-gradient(circle at 6% 16%, rgba(255, 255, 255, 0.9) 0, rgba(255, 255, 255, 0.9) 1.2px, transparent 2.2px),
+    radial-gradient(circle at 14% 62%, rgba(255, 255, 255, 0.7) 0, rgba(255, 255, 255, 0.7) 1px, transparent 2px),
+    radial-gradient(circle at 23% 30%, rgba(220, 215, 250, 0.8) 0, rgba(220, 215, 250, 0.8) 1.2px, transparent 2.2px),
+    radial-gradient(circle at 31% 84%, rgba(255, 255, 255, 0.6) 0, rgba(255, 255, 255, 0.6) 1px, transparent 2px),
+    radial-gradient(circle at 44% 12%, rgba(255, 255, 255, 0.85) 0, rgba(255, 255, 255, 0.85) 1.3px, transparent 2.3px),
+    radial-gradient(circle at 52% 74%, rgba(220, 215, 250, 0.7) 0, rgba(220, 215, 250, 0.7) 1px, transparent 2px),
+    radial-gradient(circle at 63% 8%, rgba(255, 255, 255, 0.8) 0, rgba(255, 255, 255, 0.8) 1.2px, transparent 2.2px),
+    radial-gradient(circle at 71% 90%, rgba(255, 255, 255, 0.6) 0, rgba(255, 255, 255, 0.6) 1px, transparent 2px),
+    radial-gradient(circle at 82% 20%, rgba(220, 215, 250, 0.85) 0, rgba(220, 215, 250, 0.85) 1.3px, transparent 2.3px),
+    radial-gradient(circle at 90% 58%, rgba(255, 255, 255, 0.7) 0, rgba(255, 255, 255, 0.7) 1px, transparent 2px),
+    radial-gradient(circle at 96% 34%, rgba(255, 255, 255, 0.8) 0, rgba(255, 255, 255, 0.8) 1.2px, transparent 2.2px),
+    radial-gradient(circle at 38% 46%, rgba(255, 255, 255, 0.5) 0, rgba(255, 255, 255, 0.5) 1px, transparent 2px);
+}
+
+/* Destellos celestes que parpadean (solo opacidad) */
+[data-theme='dark'] .hero::after {
+  background-image:
+    radial-gradient(circle at 18% 24%, var(--celeste) 0, rgba(82, 178, 209, 0.5) 2px, transparent 7px),
+    radial-gradient(circle at 47% 38%, var(--celeste) 0, rgba(82, 178, 209, 0.5) 2px, transparent 7px),
+    radial-gradient(circle at 67% 14%, #8fb0ff 0, rgba(143, 176, 255, 0.5) 2px, transparent 7px),
+    radial-gradient(circle at 88% 44%, var(--celeste) 0, rgba(82, 178, 209, 0.5) 2px, transparent 7px),
+    radial-gradient(circle at 57% 82%, #8fb0ff 0, rgba(143, 176, 255, 0.5) 2px, transparent 7px);
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Colina ondulada de color bajo el robot (queda detrás de todo lo de la portada) */
+.hero__grid::before,
+.hero__grid::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  bottom: -1px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  pointer-events: none;
+}
+
+.hero__grid::after {
+  left: 38%;
+  right: -12%;
+  height: 34%;
+  background:
+    radial-gradient(60% 110% at 50% 0%, color-mix(in srgb, var(--celeste) 55%, transparent), transparent 62%),
+    linear-gradient(180deg, color-mix(in srgb, var(--violeta) 80%, transparent), transparent);
+  box-shadow: 0 -24px 80px -28px color-mix(in srgb, var(--violeta) 80%, transparent);
+}
+
+.hero__grid::before {
+  left: 18%;
+  right: 30%;
+  height: 22%;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--azul) 45%, transparent), transparent);
+}
+
+/* ---------- Proyectos en galería de tarjetas ---------- */
+.stack {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem;
+  align-items: stretch;
+}
+
+.stack .stack__slot {
+  position: relative;
+  top: auto !important;
+  height: auto;
+  margin: 0;
+}
+
+.stack .stack__card {
+  --c-ink: var(--ink);
+  --c-soft: var(--ink-2);
+  --c-line: var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  height: 100%;
+  padding: 1rem 1rem 1.7rem;
+  border-radius: 30px;
+  background: var(--svc-bg);
+  color: var(--ink);
+  transform: none !important;
+  will-change: auto;
+  box-shadow: var(--glass-shadow);
+}
+
+.stack .stack__card--amarillo {
+  --glow: rgba(247, 206, 83, 0.4);
+}
+
+.stack .stack__card::after {
+  --rim: inherit;
+}
+
+.stack .stack__shade {
+  display: none;
+}
+
+/* Captura arriba, texto abajo */
+.stack .stack__media {
+  order: -1;
+}
+
+.stack .stack__media::before {
+  inset: -10% -6% -24%;
+}
+
+.stack .stack__card .shot {
+  border-radius: 18px;
+  transform: none;
+}
+
+.stack .stack__card:hover .shot {
+  transform: translateY(-6px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.28),
+    0 40px 60px -26px rgba(0, 0, 0, 0.65);
+}
+
+.stack .stack__card .shot__img {
+  aspect-ratio: 16 / 10;
+}
+
+.stack .stack__card .shot__bar {
+  height: 30px;
+}
+
+.stack .stack__card .shot__url {
+  font-size: 0.7rem;
+}
+
+.stack .stack__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0 0.7rem;
+}
+
+.stack .stack__name {
+  font-size: clamp(1.6rem, 2.2vw, 2rem);
+}
+
+.stack .stack__desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 0.8rem;
+  font-size: 0.98rem;
+}
+
+.stack .stack__tags {
+  margin: 1.1rem 0 1.4rem;
+}
+
+.stack .stack__info .magnetic {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* El botón de cada tarjeta es siempre el amarillo de la marca */
+.stack .stack__card a.btn.btn--white.btn--fill {
+  background: var(--amarillo);
+  color: var(--noche);
+}
+
+.stack .stack__card a.btn.btn--white.btn--fill::before {
+  display: none;
+}
+
+.stack .stack__card a.btn.btn--white.btn--fill:hover {
+  background: var(--amarillo-hover);
+  color: var(--noche);
+}
+
+@media (max-width: 1020px) {
+  .stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stack .stack__card .shot__img {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 700px) {
+  .stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stack .stack__card {
+    padding: 0.9rem 0.9rem 1.5rem;
+  }
+
+  .stack .stack__card .btn,
+  .stack .stack__card .magnetic {
+    width: 100%;
+  }
+}
+
+/* ---------- Footer como hoja clara con las esquinas de arriba redondeadas ---------- */
+.footer {
+  --ink: #131a39;
+  --ink-2: #4b5275;
+  --line: #dcd8f2;
+  --logo-c: var(--violeta);
+  --glass-bd: rgba(87, 65, 215, 0.14);
+  margin-top: 5rem;
+  padding: 3.5rem 0 6rem;
+  border-radius: 40px 40px 0 0;
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 -30px 80px -40px rgba(8, 12, 40, 0.6);
+}
+
+.footer .footer__top {
+  background: #f6f5fd;
+}
+
+@media (max-width: 640px) {
+  .footer {
+    margin-top: 3rem;
+    border-radius: 28px 28px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='dark'] .hero::after {
+    animation: none;
+    opacity: 0.8;
+  }
+}
+
+/* En ventanas medianas el globo del robot se acerca para no salirse del marco */
+@media (min-width: 1021px) and (max-width: 1360px) {
+  .hero .robot__bubble {
+    right: -12%;
+  }
+}
+
+/* Los pasos de "Cómo trabajamos" quedan centrados como el resto del contenido */
+.steps--vertical.container {
+  margin-inline: auto;
+}
+
+/* Pasos: transición al pasar el mouse (se anima siempre, con movimientos cortos) */
+.steps--track .step,
+.steps--vertical .step {
+  translate: 0 0;
+  transition:
+    translate 0.45s var(--ease-out),
+    box-shadow 0.45s var(--ease-out);
+}
+
+.steps--track .step::after,
+.steps--vertical .step::after {
+  transition:
+    transform 0.7s var(--ease-out),
+    opacity 0.45s var(--ease-out);
+}
+
+.steps--track .step:hover,
+.steps--vertical .step:hover {
+  translate: 0 -8px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 44px 70px -34px rgba(19, 26, 57, 0.65);
+}
+
+.steps--track .step:hover::after,
+.steps--vertical .step:hover::after {
+  transform: scale(1.35) translate(-8%, 10%);
+}
+
+.steps--track .step .step__num,
+.steps--vertical .step .step__num {
+  display: inline-block;
+  transition: letter-spacing 0.45s var(--ease-out);
+}
+
+.steps--track .step:hover .step__num,
+.steps--vertical .step:hover .step__num {
+  letter-spacing: 0.06em;
+}
+
+/* =========================================================
+   Transiciones e interactivos
+   ========================================================= */
+
+/* Barra de progreso de lectura */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 300;
+  height: 3px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--celeste), #8fb0ff 40%, var(--violeta) 75%, var(--amarillo));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--celeste) 70%, transparent);
+  pointer-events: none;
+}
+
+/* Cortina entre páginas */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.curtain__layer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--violeta), var(--noche));
+  will-change: transform;
+}
+
+.curtain__layer--back {
+  background: linear-gradient(135deg, var(--celeste), var(--azul));
+}
+
+/* Inclinación 3D de las capturas de proyectos */
+.tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tilt__glare {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+/* Luz que sigue al mouse dentro de las tarjetas de servicios */
+.svc__spot {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(
+    240px circle at var(--sx, 50%) var(--sy, 50%),
+    color-mix(in srgb, var(--violeta) 26%, transparent),
+    transparent 70%
+  );
+  transition: opacity 0.4s var(--ease-out);
+  pointer-events: none;
+}
+
+.svc:hover .svc__spot {
+  opacity: 1;
+}

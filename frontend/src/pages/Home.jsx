@@ -5,6 +5,7 @@ import Hero from '../sections/Hero.jsx';
 import Projects, { ProjectsMoreLink } from '../sections/Projects.jsx';
 import Services from '../sections/Services.jsx';
 import SplitHeading from '../components/fx/SplitHeading.jsx';
+import Reveal from '../components/fx/Reveal.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 
 export default function Home() {
@@ -30,7 +31,9 @@ export default function Home() {
         <div className="container split">
           <div className="split__side">
             <SplitHeading text={t('home.servicesTitle')} className="block__title" />
-            <p className="block__text">{t('home.servicesText')}</p>
+            <Reveal as="p" delay={0.1} className="block__text">
+              {t('home.servicesText')}
+            </Reveal>
             <Link to="/servicios" className="text-link">
               {t('home.servicesMore')}
             </Link>

@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import Robot from '../components/ui/Robot.jsx';
 import ScrollText from '../components/fx/ScrollText.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
@@ -8,7 +8,6 @@ import { SITE } from '../data/site.js';
 // que mira el mouse y saluda cuando le pasás por encima.
 export default function About() {
   const { t } = useLanguage();
-  const reduce = useReducedMotion();
 
   return (
     <>
@@ -26,7 +25,7 @@ export default function About() {
             key={member.name}
             className="crew__card"
             style={{ '--member-color': member.color }}
-            initial={reduce ? false : { opacity: 0, y: 80 }}
+            initial={{ opacity: 0, y: 80 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.8, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}

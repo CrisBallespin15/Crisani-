@@ -8,6 +8,7 @@ import { LanguageProvider } from './context/LanguageContext.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { ChatProvider } from './context/ChatContext.jsx';
 import './styles/global.css';
+import './styles/modern.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

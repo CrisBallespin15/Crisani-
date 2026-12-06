@@ -15,9 +15,10 @@ const es = {
     ctaPrimary: 'Escribinos por mensaje directo',
     ctaSecondary: 'Ver proyectos',
     robotHello: '¡Hola! Tocame si tenés alguna duda 👋',
+    badge: 'Software a medida para tu negocio',
   },
   home: {
-    workTitle: 'Proyectos recientes',
+    workTitle: 'Proyectos',
     workMore: 'Ver todos los proyectos',
     servicesTitle: 'Qué hacemos',
     servicesText:

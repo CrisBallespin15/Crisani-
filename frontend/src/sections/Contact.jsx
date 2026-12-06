@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../components/ui/Icon.jsx';
+import Reveal from '../components/fx/Reveal.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { api } from '../services/api.js';
 import { SITE } from '../data/site.js';
@@ -28,7 +29,7 @@ export default function Contact() {
 
   return (
     <div className="contact container">
-      <div className="contact__dm">
+      <Reveal className="contact__dm">
         <a className="btn btn--blue btn--big" href={SITE.dmUrl} target="_blank" rel="noreferrer">
           <Icon name="instagram" size={22} />
           {t('contact.dm')}
@@ -36,9 +37,9 @@ export default function Contact() {
         <a className="contact__handle" href={SITE.instagramUrl} target="_blank" rel="noreferrer">
           @{SITE.instagram}
         </a>
-      </div>
+      </Reveal>
 
-      <form className="contact__form" onSubmit={onSubmit}>
+      <Reveal as="form" delay={0.12} className="contact__form" onSubmit={onSubmit}>
         <h2 className="contact__form-title">{t('contact.formTitle')}</h2>
         <label className="field">
           <span>{t('contact.name')}</span>
@@ -64,7 +65,7 @@ export default function Contact() {
         </p>
         {status === 'ok' && <p className="form-status form-status--ok">{t('contact.ok')}</p>}
         {status === 'error' && <p className="form-status form-status--error">{t('contact.error')}</p>}
-      </form>
+      </Reveal>
     </div>
   );
 }
